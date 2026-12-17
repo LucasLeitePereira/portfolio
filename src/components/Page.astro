@@ -1,0 +1,171 @@
+---
+import { content, links } from '../content.js';
+const { lang } = Astro.props;
+const t = content[lang];
+---
+<!doctype html>
+<html lang={t.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucas Leite Pereira</title>
+  <meta name="description" content={t.intro} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo">LLP</a>
+    <nav>
+      <a href="#sobre">{t.nav.about}</a>
+      <a href="#experiencia">{t.nav.exp}</a>
+      <a href="#projetos">{t.nav.projects}</a>
+      <a href="#formacao">{t.nav.edu}</a>
+      <a href="#contato">{t.nav.contact}</a>
+      <a href={t.other.href} class="lang">{t.other.label}</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="mono reveal">{t.role}</p>
+      <h1 class="reveal">Lucas Leite<br />Pereira<span class="dot">.</span></h1>
+      <p class="intro reveal">{t.intro}</p>
+      <div class="links reveal">
+        <a href={`mailto:${links.email}`}>E-mail</a>
+        <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={links.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2 class="reveal">{t.nav.about}</h2>
+      <p class="lead reveal">{t.about}</p>
+    </section>
+
+    <section id="experiencia">
+      <h2 class="reveal">{t.nav.exp}</h2>
+      <ol class="timeline">
+        {t.exp.map((e) => (
+          <li class="reveal">
+            <span class="mono when">{e.when}</span>
+            <div>
+              <h3>{e.title}</h3>
+              <p class="org">{e.org}</p>
+              <p>{e.text}</p>
+              {e.tags && <ul class="tags">{e.tags.map((x) => <li>{x}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="projetos">
+      <h2 class="reveal">{t.nav.projects}</h2>
+      <div class="cards">
+        {t.projects.map((p) => (
+          <article class="card reveal">
+            <h3>{p.name}</h3>
+            <p class="problem"><span class="mono">{t.problemLabel}</span> {p.problem}</p>
+            <p>{p.text}</p>
+            <div class="stats">
+              {p.stats.map(([n, l]) => <div><strong>{n}</strong><span>{l}</span></div>)}
+            </div>
+            <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
+            <a class="more" href={`${links.github}/${p.repo}`} target="_blank" rel="noopener">{t.repoLabel} →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="formacao">
+      <h2 class="reveal">{t.nav.edu}</h2>
+      <ul class="edu">
+        {t.edu.map(([c, s, w]) => <li class="reveal"><strong>{c}</strong><span>{s}</span><span class="mono">{w}</span></li>)}
+      </ul>
+      <p class="reveal"><strong>{t.langsTitle}:</strong> {t.langs}</p>
+    </section>
+
+    <section id="contato" class="contact">
+      <h2 class="reveal">{t.nav.contact}</h2>
+      <p class="lead reveal">{t.contact}</p>
+      <a class="big reveal" href={`mailto:${links.email}`}>{links.email}</a>
+      <a class="reveal" href={links.linkedin} target="_blank" rel="noopener">linkedin.com/in/lucasleitep</a>
+    </section>
+  </main>
+
+  <footer>© 2026 Lucas Leite Pereira</footer>
+
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 60}ms`;
+      io.observe(el);
+    });
+  </script>
+
+  <style is:global>
+    :root { --bg:#fafaf8; --fg:#17171a; --muted:#6b6b73; --line:#e4e4e0; --accent:#2f5bea; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--fg); font:17px/1.65 Inter, system-ui, sans-serif; }
+    a { color:inherit; }
+    .mono { font-family:'JetBrains Mono', monospace; font-size:.8rem; color:var(--muted); }
+    .nav { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+      padding:1rem clamp(1.2rem,5vw,4rem); background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(8px); }
+    .nav nav { display:flex; gap:1.4rem; font-size:.9rem; }
+    .nav a { text-decoration:none; color:var(--muted); transition:color .2s; }
+    .nav a:hover, .logo { color:var(--fg); }
+    .logo { font-weight:700; }
+    .lang { border:1px solid var(--line); border-radius:99px; padding:.1rem .6rem; }
+    main { max-width:920px; margin:0 auto; padding:0 clamp(1.2rem,5vw,2rem); }
+    section { padding:6rem 0; border-top:1px solid var(--line); }
+    .hero { border:0; min-height:82vh; display:flex; flex-direction:column; justify-content:center; gap:1.2rem; }
+    h1 { font-size:clamp(3rem,9vw,6rem); line-height:1; letter-spacing:-.04em; }
+    .dot { color:var(--accent); }
+    .intro { max-width:36rem; font-size:1.2rem; color:var(--muted); }
+    .links { display:flex; gap:1.5rem; }
+    .links a, .more, .contact a { position:relative; text-decoration:none; font-weight:500; }
+    .links a::after, .more::after, .contact a::after { content:''; position:absolute; left:0; bottom:-2px; height:2px; width:100%;
+      background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+    .links a:hover::after, .more:hover::after, .contact a:hover::after { transform:scaleX(1); }
+    h2 { font-size:.85rem; text-transform:uppercase; letter-spacing:.15em; color:var(--accent); margin-bottom:2rem; }
+    h3 { font-size:1.2rem; }
+    .lead { font-size:1.3rem; max-width:44rem; }
+    .timeline { list-style:none; display:grid; gap:2.5rem; }
+    .timeline > li { display:grid; grid-template-columns:10rem 1fr; gap:1.5rem; }
+    .when { padding-top:.25rem; }
+    .org { color:var(--muted); margin-bottom:.5rem; }
+    .tags { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem; }
+    .tags li { font-size:.75rem; border:1px solid var(--line); border-radius:99px; padding:.15rem .6rem; color:var(--muted); }
+    .cards { display:grid; gap:1.5rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:2rem; display:grid; gap:1rem;
+      transition:transform .3s ease, box-shadow .3s ease, border-color .3s; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 14px 40px -18px rgba(0,0,0,.18); border-color:var(--accent); }
+    .problem .mono { color:var(--accent); margin-right:.4rem; }
+    .stats { display:flex; flex-wrap:wrap; gap:2rem; }
+    .stats strong { display:block; font-size:1.6rem; letter-spacing:-.02em; }
+    .stats span { font-size:.8rem; color:var(--muted); }
+    .more { justify-self:start; color:var(--accent); }
+    .edu { list-style:none; display:grid; gap:1rem; margin-bottom:2rem; }
+    .edu li { display:grid; grid-template-columns:1fr auto auto; gap:1.5rem; align-items:baseline; }
+    .edu span:not(.mono) { color:var(--muted); }
+    .contact { display:flex; flex-direction:column; gap:1rem; align-items:flex-start; }
+    .contact .big { font-size:clamp(1.4rem,4vw,2.2rem); font-weight:700; letter-spacing:-.02em; }
+    footer { text-align:center; padding:3rem; font-size:.8rem; color:var(--muted); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity:1; transform:none; }
+    @media (max-width:700px) {
+      .nav nav a:not(.lang) { display:none; }
+      .timeline > li, .edu li { grid-template-columns:1fr; gap:.3rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .reveal { opacity:1; transform:none; transition:none; }
+      .card, .card:hover { transition:none; transform:none; }
+    }
+  </style>
+</body>
+</html>
