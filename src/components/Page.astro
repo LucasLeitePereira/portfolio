@@ -46,24 +46,18 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <h2 class="reveal">{t.nav.more}</h2>
       <div class="events">
         {t.more.map((ev) => (
-          <article class={`event reveal ${ev.images ? 'featured' : ''} ${ev.photo ? 'wide' : ''}`}>
-            {ev.photo && (
-              <figure class="event-photo">
-                <img src={ev.photo.src} alt={ev.photo.alt} loading="lazy" style={ev.photo.pos ? `object-position:${ev.photo.pos}` : undefined} />
-                <figcaption>{ev.photo.caption}</figcaption>
-              </figure>
-            )}
-            <div class="event-body">
+          <article class={`event reveal ${ev.featured ? 'featured' : ''}`}>
             <p class="mono"><span class="kind">{ev.kind}</span> · {ev.when}</p>
             <h3>{ev.title}</h3>
             <p>{ev.text}</p>
-            </div>
             {ev.images && (
-              <div class={`gallery g${ev.images.length}`}>
+              <div class={ev.featured ? 'gallery' : 'thumbs'}>
                 {ev.images.map((im) => (
                   <figure>
-                    <img src={im.src} alt={im.alt} loading="lazy" style={im.pos ? `object-position:${im.pos}` : undefined} />
-                    <figcaption>{im.caption}</figcaption>
+                    <button type="button" class="zoom" data-src={im.src} data-caption={im.caption} aria-label={`${L.enlarge}: ${im.caption}`}>
+                      <img src={im.src} alt={im.alt} loading="lazy" />
+                    </button>
+                    {ev.featured && <figcaption>{im.caption}</figcaption>}
                   </figure>
                 ))}
               </div>
@@ -138,4 +132,22 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <a class="reveal" href={links.linkedin} target="_blank" rel="noopener">linkedin.com/in/lucasleitep</a>
     </section>
   </main>
+
+  <dialog class="lightbox" aria-label={L.enlarge}>
+    <button type="button" class="lb-close" aria-label={L.close}>×</button>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+  </dialog>
+
+  <script>
+    const dlg = document.querySelector('.lightbox');
+    const img = dlg.querySelector('img');
+    const cap = dlg.querySelector('figcaption');
+    document.querySelectorAll('.zoom').forEach((b) => b.addEventListener('click', () => {
+      img.src = b.dataset.src;
+      img.alt = b.querySelector('img').alt;
+      cap.textContent = b.dataset.caption;
+      dlg.showModal();
+    }));
+    dlg.addEventListener('click', (e) => { if (e.target !== img) dlg.close(); });
+  </script>
 </Layout>
