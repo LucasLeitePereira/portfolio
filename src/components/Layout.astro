@@ -13,6 +13,15 @@ const anchor = (id) => `${home ? base : ''}#${id}`;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description ?? t.intro} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description ?? t.intro} />
+  <meta property="og:image" content={Astro.site ? new URL('/og.png', Astro.site).href : '/og.png'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 </head>

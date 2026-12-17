@@ -17,7 +17,9 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <p class="mono reveal">{t.role}</p>
       <h1 class="reveal">Lucas Leite<br />Pereira<span class="dot">.</span></h1>
       <p class="intro reveal">{t.intro}</p>
+      <p class="available reveal">{t.availability}</p>
       <div class="links reveal">
+        <a class="cv-btn" href={t.cv.href} download>{t.cv.label} ↓</a>
         <a href={`mailto:${links.email}`}>E-mail</a>
         <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         <a href={links.github} target="_blank" rel="noopener">GitHub</a>
@@ -28,6 +30,18 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <h2 class="reveal">{t.nav.about}</h2>
       <div class="about">
         {t.about.map((p, i) => <p class={`reveal ${i === 0 ? 'lead' : ''}`}>{p}</p>)}
+      </div>
+    </section>
+
+    <section id="competencias">
+      <h2 class="reveal">{t.skillsTitle}</h2>
+      <div class="skills">
+        {t.skills.map(([g, items]) => (
+          <div class="skill-group reveal">
+            <p class="mono">{g}</p>
+            <ul class="tags">{items.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -154,6 +168,15 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
           </div>
         </article>
       ))}
+      <aside class="study reveal">
+        <p class="mono kind">{t.study.label}</p>
+        <h3>{t.study.title}</h3>
+        <p>{t.study.text}</p>
+        <div class="project-foot">
+          <ul class="tags">{t.study.tags.map((x) => <li>{x}</li>)}</ul>
+          <a class="more" href={`${links.github}/${t.study.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a>
+        </div>
+      </aside>
     </section>
 
     <section id="formacao">
@@ -169,6 +192,7 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <p class="lead reveal">{t.contact}</p>
       <a class="big reveal" href={`mailto:${links.email}`}>{links.email}</a>
       <a class="reveal" href={links.linkedin} target="_blank" rel="noopener">linkedin.com/in/lucasleitep</a>
+      <a class="reveal" href={t.cv.href} download>{t.cv.label} ↓</a>
     </section>
   </main>
 

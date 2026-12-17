@@ -199,3 +199,20 @@ tbody tr:hover { background:color-mix(in srgb, var(--accent) 5%, transparent); }
 @media (prefers-reduced-motion:reduce) { .compare:not([hidden]) { animation:none; } }
 .compare[hidden] { display:none; }
 .lightbox img { width:min(92vw, 960px); height:auto; }
+
+/* disponibilidade, currículo, competências e estudo de ML */
+.available { display:inline-flex; width:fit-content; max-width:100%; align-items:center; gap:.55rem; font-size:.9rem; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.35rem .9rem; margin-bottom:2rem; }
+.available::before { content:''; width:.5rem; height:.5rem; border-radius:50%; background:#1f9d55; flex:none; animation:pulse 1.8s ease-in-out infinite; }
+.links { flex-wrap:wrap; align-items:center; }
+.links a.cv-btn { color:#fff; background:var(--accent); padding:.45rem 1.1rem; border-radius:999px; transition:transform .2s, box-shadow .2s; }
+.links a.cv-btn::after { display:none; }
+.links a.cv-btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px -12px var(--accent); }
+.skills { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2rem 3rem; }
+.skill-group .mono { color:var(--accent); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.7rem; }
+.skill-group .tags li { font-size:.85rem; color:var(--fg); }
+.study { margin-top:4.5rem; padding:1.8rem; border:1px dashed var(--line); border-radius:14px; display:grid; gap:.7rem; }
+.study h3 { font-size:1.2rem; }
+.study p:not(.mono) { color:var(--muted); }
+.contact a { display:block; width:fit-content; }
+@media (max-width:760px) { .skills { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .available::before { animation:none; } .links a.cv-btn:hover { transform:none; } }
