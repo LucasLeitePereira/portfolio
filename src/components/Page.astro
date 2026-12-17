@@ -47,6 +47,12 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <div class="events">
         {t.more.map((ev) => (
           <article class={`event reveal ${ev.images ? 'featured' : ''}`}>
+            {ev.photo && (
+              <figure class="event-photo">
+                <img src={ev.photo.src} alt={ev.photo.alt} loading="lazy" style={ev.photo.pos ? `object-position:${ev.photo.pos}` : undefined} />
+                <figcaption>{ev.photo.caption}</figcaption>
+              </figure>
+            )}
             <p class="mono"><span class="kind">{ev.kind}</span> · {ev.when}</p>
             <h3>{ev.title}</h3>
             <p>{ev.text}</p>
