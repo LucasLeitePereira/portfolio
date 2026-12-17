@@ -109,7 +109,8 @@ export const projects = {
     repo: 'manga-translator',
     pt: {
       title: 'Tradutor de mangá',
-      tagline: 'Detecção, OCR e tradução de quadrinhos, medidos etapa por etapa, até virar uma extensão do Chrome.',
+      status: 'Pesquisa em andamento',
+      tagline: 'Pesquisa sobre detecção, OCR e tradução de quadrinhos, medidos etapa por etapa. O MVP, uma extensão do Chrome, já funciona; a avaliação continua.',
       facts: [['Idiomas', 'inglês → português'], ['Gabarito', '45 páginas anotadas'], ['Produto', 'FastAPI + extensão MV3'], ['Hardware alvo', '8 GB de RAM, só CPU']],
       sections: [
         { h: 'Objetivo e restrições', blocks: [
@@ -158,11 +159,19 @@ export const projects = {
             'Armadilha no Windows: o torch precisa ser importado antes do Paddle, senão falha com WinError 127.',
           ] },
         ] },
-        { h: 'Limites', blocks: [
+        { h: 'Estado atual e próximos testes', blocks: [
+          { p: 'O MVP (servidor local e extensão do Chrome) funciona desde dezembro de 2026. A pesquisa segue em andamento, e estes são os próximos passos:' },
+          { list: [
+            'Avaliação final no conjunto de teste: 24 páginas de 4 obras, reservadas desde o início e abertas uma única vez, com os números finais por tipo de obra.',
+            'Ampliar a avaliação humana, hoje feita em 14 falas de uma página, com um avaliador.',
+            'Guardar as páginas em que o tradutor falhar no uso real; elas viram dados novos.',
+            'Depois: japonês (trocando o OCR pelo manga-ocr), inpainting para apagar o texto original e tradução de onomatopeias.',
+          ] },
+        ] },
+        { h: 'Limites conhecidos', blocks: [
           { list: [
             'Intenção ainda falha: "don\'t see the drop" é uma ordem ("não olha"), e nenhum sistema acertou, nem vendo a página.',
             'O balão é coberto por uma caixa branca, sem inpainting.',
-            'Japonês e coreano ficam para depois: trocar o OCR (manga-ocr) e refazer a medição.',
           ] },
         ] },
       ],
@@ -170,7 +179,8 @@ export const projects = {
     },
     en: {
       title: 'Manga translator',
-      tagline: 'Comic text detection, OCR and translation, measured stage by stage, all the way to a Chrome extension.',
+      status: 'Ongoing research',
+      tagline: 'Research on comic text detection, OCR and translation, measured stage by stage. The MVP, a Chrome extension, already works; evaluation continues.',
       facts: [['Languages', 'English → Portuguese'], ['Ground truth', '45 annotated pages'], ['Product', 'FastAPI + MV3 extension'], ['Target hardware', '8 GB RAM, CPU only']],
       sections: [
         { h: 'Goal and constraints', blocks: [
@@ -219,11 +229,19 @@ export const projects = {
             'Windows pitfall: torch must be imported before Paddle, or it fails with WinError 127.',
           ] },
         ] },
-        { h: 'Limits', blocks: [
+        { h: 'Current state and next tests', blocks: [
+          { p: 'The MVP (local server and Chrome extension) has worked since December 2026. The research is ongoing, and these are the next steps:' },
+          { list: [
+            'Final evaluation on the test set: 24 pages from 4 titles, held out from the start and opened only once, with final numbers per type of title.',
+            'Broaden the human evaluation, currently 14 lines from one page with a single rater.',
+            'Keep the pages where the translator fails in real use; they become new data.',
+            'Later: Japanese (swapping the OCR for manga-ocr), inpainting to erase the original text, and sound-effect translation.',
+          ] },
+        ] },
+        { h: 'Known limits', blocks: [
           { list: [
             'Intent still fails: "don\'t see the drop" is an order ("don\'t look"), and no system got it, even with the page.',
             'Balloons are covered by a white box, with no inpainting.',
-            'Japanese and Korean come later: swap the OCR (manga-ocr) and measure again.',
           ] },
         ] },
       ],

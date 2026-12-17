@@ -14,7 +14,7 @@ const code = (s) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
   <main class="detail">
     <a class="back reveal" href={`${home}#projetos`}>← {L.back}</a>
     <header class="detail-head">
-      <p class="mono reveal">{lang === 'en' ? 'Technical deep dive' : 'Detalhes técnicos'}</p>
+      <p class="mono reveal">{lang === 'en' ? 'Technical deep dive' : 'Detalhes técnicos'}{d.status && <span class="status">{d.status}</span>}</p>
       <h1 class="reveal">{d.title}<span class="dot">.</span></h1>
       <p class="intro reveal">{d.tagline}</p>
       <dl class="facts reveal">

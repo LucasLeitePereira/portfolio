@@ -14,8 +14,8 @@ export const content = {
     about: [
       'Atuo como estagiário em Engenharia de Dados na SIGeo, da Prefeitura de Niterói, com foco na construção de pipelines de dados sobre arquitetura medalhão (Bronze, Silver e Gold) e no desenvolvimento de soluções com IA generativa.',
       'Tenho experiência em processos de ingestão e ETL, integração de fontes por API, validação da qualidade dos dados em SQL e modelagem em Delta Lake, com PySpark e Microsoft Fabric. Na Prefeitura, desenvolvi a ingestão do Data Lakehouse municipal, que reúne 8 fontes e mais de 530 mil registros, e projetei a camada Silver, responsável pelo cruzamento geoespacial de mais de 50 mil lotes e pela aplicação das regras de negócio. Também estruturei o fluxo de desenvolvimento com agentes de IA adotado na construção desses pipelines.',
-      'Na área de IA, desenvolvi um servidor de RAG que fornece memória a agentes e um tradutor de mangá avaliado etapa por etapa, com métricas próprias. Anteriormente, na Lymtech, automatizei de ponta a ponta o cadastro de mais de 100 notas fiscais por dia. Sou graduando em Sistemas de Informação na Unilasalle-RJ, após três semestres de Física na UFF.',
-      'Atualmente, concentro meus estudos em inteligência artificial e machine learning, com o objetivo de atuar profissionalmente na área, em posições voltadas ao desenvolvimento de modelos e de aplicações com IA.',
+      'Anteriormente, na Lymtech, automatizei de ponta a ponta o cadastro de mais de 100 notas fiscais por dia. Sou graduando em Sistemas de Informação na Unilasalle-RJ, após três semestres de Física na UFF.',
+      'Atualmente, concentro meus estudos em inteligência artificial e machine learning, com o objetivo de atuar profissionalmente na área, em posições voltadas ao desenvolvimento de modelos e de aplicações com IA. Esses estudos se concretizam nos projetos apresentados abaixo: o docserver, um servidor de RAG que fornece memória a agentes de IA, e o tradutor de mangá, uma pesquisa em andamento que avalia, etapa por etapa, a detecção de texto, o OCR e a tradução automática de quadrinhos.',
     ],
     work: [
       { title: 'Estagiário em Engenharia de Dados', org: 'SIGeo · Prefeitura de Niterói', when: 'abr/2026 – atual',
@@ -67,14 +67,15 @@ export const content = {
         ],
         stats: [['2', 'formas de busca combinadas'], ['221', 'testes automatizados'], ['0', 'placas de vídeo necessárias']],
         tags: ['Python', 'RAG', 'MCP', 'embeddings e5', 'SQLite', 'Docker', 'pytest'] },
-      { name: 'Tradutor de mangá', subtitle: 'Quadrinhos traduzidos no navegador', repo: 'manga-translator', visual: 'manga',
+      { name: 'Tradutor de mangá', subtitle: 'Quadrinhos traduzidos no navegador', status: 'Pesquisa em andamento', repo: 'manga-translator', visual: 'manga',
         problem: [
           'Muitos mangás, manhwas e HQs só saem em inglês, japonês ou coreano, e a tradução feita por fãs demora ou nunca chega. Tradutores como o do Google não ajudam, porque numa página de quadrinho o texto não é texto: é desenho, espalhado em balões, com letra de mão e no meio da arte.',
           'Para traduzir, o programa tem que fazer o que uma pessoa faz sem pensar: achar os balões, ler as letras, entender a frase no contexto da cena e escrever a tradução de volta no lugar certo.',
         ],
         solution: [
           'Separei o problema nessas etapas e medi cada uma contra um gabarito de 45 páginas que montei à mão. Assim, cada escolha tem um número por trás, e não só um palpite.',
-          'Comparei seis tradutores. No fim, pessoas avaliaram as traduções sem saber de qual sistema vinha cada uma, e o Gemini ficou em primeiro. O resultado virou uma extensão do Chrome: você abre o capítulo e a página aparece traduzida.',
+          'Comparei seis tradutores e, numa avaliação às cegas, sem saber de qual sistema vinha cada tradução, o Gemini ficou em primeiro. Com isso, o MVP já funciona como uma extensão do Chrome: você abre o capítulo e a página aparece traduzida.',
+          'A pesquisa continua. Os próximos testes vão medir o sistema num conjunto de páginas reservado, de obras que ele nunca viu, e registrar as falhas do uso real. Depois vêm o japonês, a remoção do texto original da arte e a tradução de onomatopeias.',
         ],
         stats: [['95%', 'dos balões encontrados'], ['92%', 'das letras lidas corretamente'], ['6', 'tradutores comparados']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Extensão do Chrome'] },
@@ -99,8 +100,8 @@ export const content = {
     about: [
       "I am a Data Engineering intern at SIGeo, the City of Niterói's geo-information office, focused on building data pipelines on the medallion architecture (Bronze, Silver and Gold) and on developing generative AI solutions.",
       "My experience covers ingestion and ETL processes, API-based source integration, data quality validation in SQL and Delta Lake modeling, using PySpark and Microsoft Fabric. At the City, I developed the ingestion of the municipal Data Lakehouse, which brings together 8 sources and over 530 thousand records, and designed the Silver layer, responsible for the geospatial matching of more than 50 thousand land parcels and for applying the business rules. I also structured the AI-agent development workflow used to build these pipelines.",
-      'In AI, I developed a RAG server that provides memory to agents and a manga translator evaluated stage by stage against its own metrics. Previously, at Lymtech, I automated end to end the intake of more than 100 invoices a day. I am pursuing a degree in Information Systems at Unilasalle-RJ, after three semesters of Physics at UFF.',
-      'I am currently focusing my studies on artificial intelligence and machine learning, with the goal of working professionally in the field, in roles centered on developing models and AI applications.',
+      'Previously, at Lymtech, I automated end to end the intake of more than 100 invoices a day. I am pursuing a degree in Information Systems at Unilasalle-RJ, after three semesters of Physics at UFF.',
+      'I am currently focusing my studies on artificial intelligence and machine learning, with the goal of working professionally in the field, in roles centered on developing models and AI applications. These studies take shape in the projects presented below: docserver, a RAG server that provides memory to AI agents, and the manga translator, an ongoing research project that evaluates, stage by stage, text detection, OCR and machine translation for comics.',
     ],
     work: [
       { title: 'Data Engineering Intern', org: 'SIGeo · City of Niterói', when: 'Apr 2026 – present',
@@ -152,14 +153,15 @@ export const content = {
         ],
         stats: [['2', 'search methods combined'], ['221', 'automated tests'], ['0', 'GPUs required']],
         tags: ['Python', 'RAG', 'MCP', 'e5 embeddings', 'SQLite', 'Docker', 'pytest'] },
-      { name: 'Manga translator', subtitle: 'Comics translated in the browser', repo: 'manga-translator', visual: 'manga',
+      { name: 'Manga translator', subtitle: 'Comics translated in the browser', status: 'Ongoing research', repo: 'manga-translator', visual: 'manga',
         problem: [
           'Many manga, manhwa and comics are only released in English, Japanese or Korean, and fan translations are slow or never come. Tools like Google Translate don\'t help, because on a comic page the text isn\'t text: it\'s drawing, spread across speech balloons, hand-lettered and mixed with the art.',
           'To translate it, a program has to do what a person does without thinking: find the balloons, read the letters, understand the line in the context of the scene and write the translation back in the right place.',
         ],
         solution: [
           'I split the problem into those steps and measured each one against a 45-page ground truth I annotated by hand, so every choice has a number behind it, not a hunch.',
-          'I compared six translators. In the end, people rated translations without knowing which system produced each one, and Gemini came first. The result became a Chrome extension: open a chapter and the page shows up translated.',
+          'I compared six translators and, in a blind evaluation that hid which system produced each translation, Gemini came first. With that, the MVP already works as a Chrome extension: open a chapter and the page shows up translated.',
+          'The research continues. The next tests will measure the system on a reserved set of pages from titles it has never seen, and log failures from real use. After that come Japanese, removing the original text from the artwork, and translating sound effects.',
         ],
         stats: [['95%', 'of balloons found'], ['92%', 'of characters read correctly'], ['6', 'translators compared']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Chrome extension'] },

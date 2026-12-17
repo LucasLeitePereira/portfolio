@@ -178,3 +178,9 @@ tbody tr:hover { background:color-mix(in srgb, var(--accent) 5%, transparent); }
 .event:hover .event-photo img { transform:scale(1.04); }
 .thumbs figure { width:84px; height:84px; }
 @media (prefers-reduced-motion:reduce) { .event:hover .event-photo img { transform:none; } }
+
+/* selo de estado do projeto */
+.status { display:inline-block; vertical-align:middle; margin-left:.8rem; font-family:'JetBrains Mono', monospace; font-size:.72rem; font-weight:400; letter-spacing:.02em; text-transform:none; color:#8a5a00; background:#fff4dc; border:1px solid #f0d9a8; padding:.2rem .6rem; border-radius:999px; }
+.status::before { content:''; display:inline-block; width:.45rem; height:.45rem; border-radius:50%; background:#e0a020; margin-right:.4rem; vertical-align:middle; animation:pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.35; } }
+@media (prefers-reduced-motion:reduce) { .status::before { animation:none; } }

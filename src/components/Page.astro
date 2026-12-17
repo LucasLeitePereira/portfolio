@@ -97,7 +97,7 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       {t.projects.map((p) => (
         <article class="project">
           <header class="reveal">
-            <h3>{p.name}</h3>
+            <h3>{p.name}{p.status && <span class="status">{p.status}</span>}</h3>
             <p class="subtitle">{p.subtitle}</p>
           </header>
 
