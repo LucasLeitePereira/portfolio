@@ -46,21 +46,23 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <h2 class="reveal">{t.nav.more}</h2>
       <div class="events">
         {t.more.map((ev) => (
-          <article class={`event reveal ${ev.images ? 'featured' : ''}`}>
+          <article class={`event reveal ${ev.images ? 'featured' : ''} ${ev.photo ? 'wide' : ''}`}>
             {ev.photo && (
               <figure class="event-photo">
                 <img src={ev.photo.src} alt={ev.photo.alt} loading="lazy" style={ev.photo.pos ? `object-position:${ev.photo.pos}` : undefined} />
                 <figcaption>{ev.photo.caption}</figcaption>
               </figure>
             )}
+            <div class="event-body">
             <p class="mono"><span class="kind">{ev.kind}</span> · {ev.when}</p>
             <h3>{ev.title}</h3>
             <p>{ev.text}</p>
+            </div>
             {ev.images && (
-              <div class="gallery">
+              <div class={`gallery g${ev.images.length}`}>
                 {ev.images.map((im) => (
                   <figure>
-                    <img src={im.src} alt={im.alt} loading="lazy" />
+                    <img src={im.src} alt={im.alt} loading="lazy" style={im.pos ? `object-position:${im.pos}` : undefined} />
                     <figcaption>{im.caption}</figcaption>
                   </figure>
                 ))}
