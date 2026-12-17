@@ -12,9 +12,9 @@ export const content = {
     role: 'IA generativa e dados · Niterói, RJ',
     intro: 'Construo software com LLMs, agentes de IA e pipelines de dados. Hoje, na Prefeitura de Niterói.',
     about: [
-      'Sei levar um dado da origem até a análise. Desenho esteiras de ingestão e ETL sobre arquitetura medalhão (Bronze, Silver e Gold), integro fontes por API, valido a qualidade em SQL e organizo tudo em Delta Lake, com PySpark e Microsoft Fabric.',
-      'Hoje faço isso como estagiário em Engenharia de Dados na SIGeo, da Prefeitura de Niterói. Desenvolvi a ingestão do Data Lakehouse da cidade, com 8 fontes e mais de 530 mil registros, e projetei a camada Silver, que cruza mais de 50 mil lotes pela posição geográfica e aplica as regras de negócio. Também montei o fluxo de desenvolvimento com agentes de IA usado para construir esses pipelines.',
-      'Do lado de IA, gosto de medir antes de decidir: criei um servidor de RAG que dá memória aos agentes e um tradutor de mangá avaliado etapa por etapa. Antes, na Lymtech, automatizei de ponta a ponta o cadastro de mais de 100 notas fiscais por dia. Estudo Sistemas de Informação na Unilasalle-RJ, depois de três semestres de Física na UFF.',
+      'Atuo como estagiário em Engenharia de Dados na SIGeo, da Prefeitura de Niterói, com foco na construção de pipelines de dados sobre arquitetura medalhão (Bronze, Silver e Gold) e no desenvolvimento de soluções com IA generativa.',
+      'Tenho experiência em processos de ingestão e ETL, integração de fontes por API, validação da qualidade dos dados em SQL e modelagem em Delta Lake, com PySpark e Microsoft Fabric. Na Prefeitura, desenvolvi a ingestão do Data Lakehouse municipal, que reúne 8 fontes e mais de 530 mil registros, e projetei a camada Silver, responsável pelo cruzamento geoespacial de mais de 50 mil lotes e pela aplicação das regras de negócio. Também estruturei o fluxo de desenvolvimento com agentes de IA adotado na construção desses pipelines.',
+      'Na área de IA, desenvolvi um servidor de RAG que fornece memória a agentes e um tradutor de mangá avaliado etapa por etapa, com métricas próprias. Anteriormente, na Lymtech, automatizei de ponta a ponta o cadastro de mais de 100 notas fiscais por dia. Sou graduando em Sistemas de Informação na Unilasalle-RJ, após três semestres de Física na UFF.',
     ],
     work: [
       { title: 'Estagiário em Engenharia de Dados', org: 'SIGeo · Prefeitura de Niterói', when: 'abr/2026 – atual',
@@ -90,9 +90,9 @@ export const content = {
     role: 'Generative AI & data · Niterói, Brazil',
     intro: 'I build software with LLMs, AI agents and data pipelines. Currently at the City of Niterói.',
     about: [
-      'I take data from its source all the way to analysis. I design ingestion and ETL pipelines on the medallion architecture (Bronze, Silver and Gold), integrate sources through APIs, validate quality in SQL and organize everything in Delta Lake with PySpark and Microsoft Fabric.',
-      "I do this today as a Data Engineering intern at SIGeo, the City of Niterói's geo-information office. I built the ingestion of the city's Data Lakehouse, with 8 sources and over 530 thousand records, and designed the Silver layer, which joins 50k+ land parcels by location and applies the business rules. I also set up the AI-agent development workflow used to build those pipelines.",
-      'On the AI side, I like to measure before deciding: I built a RAG server that gives agents a memory and a manga translator evaluated stage by stage. Before that, at Lymtech, I automated the intake of more than 100 invoices a day end to end. I study Information Systems at Unilasalle-RJ, after three semesters of Physics at UFF.',
+      "I am a Data Engineering intern at SIGeo, the City of Niterói's geo-information office, focused on building data pipelines on the medallion architecture (Bronze, Silver and Gold) and on developing generative AI solutions.",
+      "My experience covers ingestion and ETL processes, API-based source integration, data quality validation in SQL and Delta Lake modeling, using PySpark and Microsoft Fabric. At the City, I developed the ingestion of the municipal Data Lakehouse, which brings together 8 sources and over 530 thousand records, and designed the Silver layer, responsible for the geospatial matching of more than 50 thousand land parcels and for applying the business rules. I also structured the AI-agent development workflow used to build these pipelines.",
+      'In AI, I developed a RAG server that provides memory to agents and a manga translator evaluated stage by stage against its own metrics. Previously, at Lymtech, I automated end to end the intake of more than 100 invoices a day. I am pursuing a degree in Information Systems at Unilasalle-RJ, after three semesters of Physics at UFF.',
     ],
     work: [
       { title: 'Data Engineering Intern', org: 'SIGeo · City of Niterói', when: 'Apr 2026 – present',
