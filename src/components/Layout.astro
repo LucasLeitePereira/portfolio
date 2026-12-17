@@ -5,6 +5,10 @@ const { lang, title = 'Lucas Leite Pereira', description, home = '', alt } = Ast
 const t = content[lang];
 const base = lang === 'en' ? '/en/' : '/';
 const anchor = (id) => `${home ? base : ''}#${id}`;
+const altHref = alt ?? t.other.href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const altUrl = new URL(altHref, Astro.site).href;
+const [ptUrl, enUrl] = lang === 'en' ? [altUrl, canonical] : [canonical, altUrl];
 ---
 <!doctype html>
 <html lang={t.lang}>
@@ -17,7 +21,12 @@ const anchor = (id) => `${home ? base : ''}#${id}`;
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description ?? t.intro} />
-  <meta property="og:image" content={Astro.site ? new URL('/og.png', Astro.site).href : '/og.png'} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={ptUrl} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -34,7 +43,7 @@ const anchor = (id) => `${home ? base : ''}#${id}`;
       <a href={anchor('eventos')}>{t.nav.more}</a>
       <a href={anchor('projetos')}>{t.nav.projects}</a>
       <a href={anchor('contato')}>{t.nav.contact}</a>
-      <a href={alt ?? t.other.href} class="lang">{t.other.label}</a>
+      <a href={altHref} class="lang">{t.other.label}</a>
     </nav>
   </header>
 
