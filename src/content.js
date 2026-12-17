@@ -46,13 +46,13 @@ export const content = {
       { kind: 'Palestra', title: 'Rio Innovation Week 2026', when: '2026',
         text: 'Apresentei, com Kluivert Mury, projetos da Prefeitura de Niterói no estande da cidade: a construção do Data Lake municipal, que reúne os dados de várias fontes num só lugar, validados e prontos para análise, e as iniciativas com agentes de inteligência artificial.',
         images: [
-          { src: '/img/riw-apresentacao.jpg', alt: 'Apresentação do Data Lake da Prefeitura no estande de Niterói, com o slide das etapas de coleta, armazenamento, tratamento e disponibilização', caption: 'Apresentação do Data Lake da Prefeitura' },
           { src: '/img/riw-estande.jpg', alt: 'Equipe no estande da Prefeitura de Niterói na Rio Innovation Week', caption: 'Equipe no estande de Niterói' },
+          { src: '/img/riw-apresentacao.jpg', alt: 'Apresentação do Data Lake da Prefeitura no estande de Niterói, com o slide das etapas de coleta, armazenamento, tratamento e disponibilização', caption: 'Apresentação do Data Lake da Prefeitura' },
           { src: '/img/riw-cracha.jpg', alt: 'Crachá de expositor da Rio Innovation Week', caption: 'Crachá de expositor' },
         ] },
       { kind: 'Evento', title: 'DevFest Rio 2026', when: '2026',
         text: 'Participei do DevFest Rio 2026, organizado pelo GDG Rio de Janeiro em parceria com a FIAP: uma manhã de palestras sobre IA, cloud e desenvolvimento, e de networking com a comunidade.',
-        images: [{ src: '/img/devfest-cracha.jpg', alt: 'Crachá de participante do DevFest Rio de Janeiro 2026', caption: 'Crachá de participante' }] },
+        images: [{ src: '/img/devfest-cracha.jpg', alt: 'Crachá de participante do DevFest Rio de Janeiro 2026', caption: 'Crachá de participante', pos: 'center 55%' }] },
     ],
     projects: [
       { name: 'docserver', subtitle: 'Uma memória para agentes de IA', repo: 'docserver', visual: 'docserver',
@@ -130,13 +130,13 @@ export const content = {
       { kind: 'Talk', title: 'Rio Innovation Week 2026', when: '2026',
         text: "Together with Kluivert Mury, I presented City of Niterói projects at the city's booth: the construction of the municipal Data Lake, which brings data from many sources into one place, validated and ready for analysis, and the initiatives with AI agents.",
         images: [
-          { src: '/img/riw-apresentacao.jpg', alt: "Presenting the City's Data Lake at the Niterói booth, with the slide showing the collection, storage, processing and delivery stages", caption: "Presenting the City's Data Lake" },
           { src: '/img/riw-estande.jpg', alt: 'Team at the City of Niterói booth at Rio Innovation Week', caption: 'Team at the Niterói booth' },
+          { src: '/img/riw-apresentacao.jpg', alt: "Presenting the City's Data Lake at the Niterói booth, with the slide showing the collection, storage, processing and delivery stages", caption: "Presenting the City's Data Lake" },
           { src: '/img/riw-cracha.jpg', alt: 'Rio Innovation Week exhibitor badge', caption: 'Exhibitor badge' },
         ] },
       { kind: 'Event', title: 'DevFest Rio 2026', when: '2026',
         text: 'Attended DevFest Rio 2026, organized by GDG Rio de Janeiro in partnership with FIAP: a morning of talks on AI, cloud and development, and networking with the community.',
-        images: [{ src: '/img/devfest-cracha.jpg', alt: 'DevFest Rio de Janeiro 2026 attendee badge', caption: 'Attendee badge' }] },
+        images: [{ src: '/img/devfest-cracha.jpg', alt: 'DevFest Rio de Janeiro 2026 attendee badge', caption: 'Attendee badge', pos: 'center 55%' }] },
     ],
     projects: [
       { name: 'docserver', subtitle: 'A memory for AI agents', repo: 'docserver', visual: 'docserver',

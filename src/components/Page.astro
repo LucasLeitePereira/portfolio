@@ -47,17 +47,36 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       <div class="events">
         {t.more.map((ev) => (
           <article class={`event reveal ${ev.featured ? 'featured' : ''}`}>
+            {!ev.featured && ev.images && (
+              <figure class="event-photo">
+                <button type="button" class="zoom" data-src={ev.images[0].src} data-caption={ev.images[0].caption} aria-label={`${L.enlarge}: ${ev.images[0].caption}`}>
+                  <img src={ev.images[0].src} alt={ev.images[0].alt} loading="lazy" style={ev.images[0].pos ? `object-position:${ev.images[0].pos}` : undefined} />
+                </button>
+                <figcaption>{ev.images[0].caption}</figcaption>
+              </figure>
+            )}
             <p class="mono"><span class="kind">{ev.kind}</span> · {ev.when}</p>
             <h3>{ev.title}</h3>
             <p>{ev.text}</p>
-            {ev.images && (
-              <div class={ev.featured ? 'gallery' : 'thumbs'}>
+            {ev.featured && (
+              <div class="gallery">
                 {ev.images.map((im) => (
                   <figure>
                     <button type="button" class="zoom" data-src={im.src} data-caption={im.caption} aria-label={`${L.enlarge}: ${im.caption}`}>
-                      <img src={im.src} alt={im.alt} loading="lazy" />
-                    </button>
-                    {ev.featured && <figcaption>{im.caption}</figcaption>}
+                  <img src={im.src} alt={im.alt} loading="lazy" />
+                </button>
+                    <figcaption>{im.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+            {!ev.featured && ev.images && ev.images.length > 1 && (
+              <div class="thumbs">
+                {ev.images.slice(1).map((im) => (
+                  <figure>
+                    <button type="button" class="zoom" data-src={im.src} data-caption={im.caption} aria-label={`${L.enlarge}: ${im.caption}`}>
+                  <img src={im.src} alt={im.alt} loading="lazy" />
+                </button>
                   </figure>
                 ))}
               </div>

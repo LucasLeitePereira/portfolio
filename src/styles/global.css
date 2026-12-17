@@ -171,3 +171,10 @@ tbody tr:hover { background:color-mix(in srgb, var(--accent) 5%, transparent); }
 .lb-close { position:absolute; top:-2.6rem; right:0; background:none; border:0; color:#fff; font-size:2rem; line-height:1; cursor:pointer; }
 @keyframes lb-in { from { opacity:0; transform:scale(.97); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion:reduce) { .lightbox[open] { animation:none; } .zoom img, .thumbs .zoom:hover img { transition:none; transform:none; } }
+
+/* foto grande no topo do card de evento */
+.event-photo { margin:-1.8rem -1.8rem .4rem; overflow:hidden; border-radius:14px 14px 0 0; position:relative; height:240px; }
+.event-photo figcaption { position:absolute; left:.8rem; bottom:.8rem; background:rgba(255,255,255,.92); color:var(--fg); font-size:.78rem; padding:.25rem .6rem; border-radius:999px; pointer-events:none; }
+.event:hover .event-photo img { transform:scale(1.04); }
+.thumbs figure { width:84px; height:84px; }
+@media (prefers-reduced-motion:reduce) { .event:hover .event-photo img { transform:none; } }
