@@ -63,7 +63,7 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
             <p class="mono"><span class="kind">{ev.kind}</span> · {ev.when}</p>
             <h3>{ev.title}</h3>
             <p>{ev.text}</p>
-            {ev.featured && (
+            {ev.featured && ev.images && (
               <div class="gallery">
                 {ev.images.map((im) => (
                   <figure>

@@ -8,7 +8,7 @@ export const content = {
   pt: {
     lang: 'pt-BR',
     other: { label: 'EN', href: '/en/' },
-    nav: { about: 'Sobre', work: 'Experiência', more: 'Hackathon e eventos', projects: 'Projetos', edu: 'Formação', contact: 'Contato' },
+    nav: { about: 'Sobre', work: 'Experiência', more: 'Outras experiências', projects: 'Projetos', edu: 'Formação', contact: 'Contato' },
     role: 'IA generativa e dados · Niterói, RJ',
     intro: 'Construo software com LLMs, agentes de IA e pipelines de dados. Hoje, na Prefeitura de Niterói.',
     about: [
@@ -44,6 +44,9 @@ export const content = {
         ],
         links: [{ label: 'Ver o site', href: 'https://lunar-landing-site-nav-outliers.pages.dev' }],
         badge: 'Certificado de participação', featured: true },
+      { kind: 'Liderança · Projeto acadêmico', title: 'GeoTake: jogo educativo em Unity', when: 'mar–set/2025',
+        text: 'Liderei uma equipe de cinco estudantes no desenvolvimento do GeoTake, um jogo cooperativo e educativo em Unity (C#) sobre os biomas brasileiros, inspirado na mecânica de Bad Ice Cream. Os jogadores coletam os itens de cada bioma contra o tempo, desviando de inimigos em três níveis de dificuldade (caminho fixo, perseguição e chefe), e respondem a um quiz sobre a fase para avançar. Além de coordenar a equipe e as integrações do código no GitHub, implementei os níveis de dificuldade, novos personagens e correções de colisão.',
+        links: [{ label: 'Ver no GitHub', href: 'https://github.com/LucasLeitePereira/GeoTake' }], featured: true },
       { kind: 'Palestra', title: 'Rio Innovation Week 2026', when: '2026',
         text: 'Apresentei, com Kluivert Mury, projetos da Prefeitura de Niterói no estande da cidade: a construção do Data Lake municipal, que reúne os dados de várias fontes num só lugar, validados e prontos para análise, e as iniciativas com agentes de inteligência artificial.',
         images: [
@@ -94,7 +97,7 @@ export const content = {
   en: {
     lang: 'en',
     other: { label: 'PT', href: '/' },
-    nav: { about: 'About', work: 'Experience', more: 'Hackathon & events', projects: 'Projects', edu: 'Education', contact: 'Contact' },
+    nav: { about: 'About', work: 'Experience', more: 'Other experience', projects: 'Projects', edu: 'Education', contact: 'Contact' },
     role: 'Generative AI & data · Niterói, Brazil',
     intro: 'I build software with LLMs, AI agents and data pipelines. Currently at the City of Niterói.',
     about: [
@@ -130,6 +133,9 @@ export const content = {
         ],
         links: [{ label: 'Visit the site', href: 'https://lunar-landing-site-nav-outliers.pages.dev' }],
         badge: 'Certificate of participation', featured: true },
+      { kind: 'Leadership · Academic project', title: 'GeoTake: an educational Unity game', when: 'Mar–Sep 2025',
+        text: "I led a team of five students building GeoTake, a cooperative educational game in Unity (C#) about Brazilian biomes, inspired by the Bad Ice Cream mechanic. Players race the clock to collect each biome's items while dodging enemies across three difficulty levels (fixed path, chase and boss), then answer a quiz about the level to move on. Besides coordinating the team and code integration on GitHub, I implemented the difficulty levels, new characters and collision fixes.",
+        links: [{ label: 'View on GitHub', href: 'https://github.com/LucasLeitePereira/GeoTake' }], featured: true },
       { kind: 'Talk', title: 'Rio Innovation Week 2026', when: '2026',
         text: "Together with Kluivert Mury, I presented City of Niterói projects at the city's booth: the construction of the municipal Data Lake, which brings data from many sources into one place, validated and ready for analysis, and the initiatives with AI agents.",
         images: [
