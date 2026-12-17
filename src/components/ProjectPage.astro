@@ -1,0 +1,68 @@
+---
+import Layout from './Layout.astro';
+import { content, links } from '../content.js';
+import { projects } from '../projects.js';
+const { lang, slug } = Astro.props;
+const proj = projects[slug];
+const d = proj[lang];
+const L = content[lang].labels;
+const home = lang === 'en' ? '/en/' : '/';
+const alt = lang === 'en' ? `/projetos/${slug}/` : `/en/projects/${slug}/`;
+const code = (s) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<Layout lang={lang} title={`${d.title} · Lucas Leite Pereira`} description={d.tagline} home={home} alt={alt}>
+  <main class="detail">
+    <a class="back reveal" href={`${home}#projetos`}>← {L.back}</a>
+    <header class="detail-head">
+      <p class="mono reveal">{lang === 'en' ? 'Technical deep dive' : 'Detalhes técnicos'}</p>
+      <h1 class="reveal">{d.title}<span class="dot">.</span></h1>
+      <p class="intro reveal">{d.tagline}</p>
+      <dl class="facts reveal">
+        {d.facts.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <a class="more reveal" href={`${links.github}/${proj.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a>
+    </header>
+
+    {d.sections.map((s, si) => (
+      <section class="detail-section">
+        <h2 class="reveal"><span class="mono">{String(si + 1).padStart(2, '0')}</span> {s.h}</h2>
+        {s.blocks.map((b) => (
+          <>
+            {b.p && <p class="reveal" set:html={code(b.p)} />}
+            {b.list && <ul class="bullets reveal">{b.list.map((x) => <li set:html={code(x)} />)}</ul>}
+            {b.flow && (
+              <ol class="pipeline reveal">
+                {b.flow.map(([k, v], i) => <li style={`--i:${i}`}><strong>{k}</strong><span set:html={code(v)} /></li>)}
+              </ol>
+            )}
+            {b.table && (
+              <div class="table-wrap reveal">
+                <table>
+                  <thead><tr>{b.table.head.map((h) => <th>{h}</th>)}</tr></thead>
+                  <tbody>{b.table.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )}
+            {b.decisions && (
+              <div class="decisions">
+                {b.decisions.map(([q, a]) => (
+                  <details class="decision reveal">
+                    <summary>{q}</summary>
+                    <p set:html={code(a)} />
+                  </details>
+                ))}
+              </div>
+            )}
+          </>
+        ))}
+      </section>
+    ))}
+
+    <section class="detail-section">
+      <h2 class="reveal"><span class="mono">Stack</span></h2>
+      <ul class="tags reveal">{d.stack.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <a class="back reveal" href={`${home}#projetos`}>← {L.back}</a>
+  </main>
+</Layout>

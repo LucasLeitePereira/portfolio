@@ -12,9 +12,9 @@ export const content = {
     role: 'IA generativa e dados · Niterói, RJ',
     intro: 'Construo software com LLMs, agentes de IA e pipelines de dados. Hoje, na Prefeitura de Niterói.',
     about: [
-      'Sou estagiário em Engenharia de Dados na SIGeo, da Prefeitura de Niterói, e trabalho em duas frentes. Na primeira, construo o Data Lakehouse que reúne os dados da cidade: são 8 fontes e mais de 530 mil registros, que passam por ingestão, validação e regras de negócio até virarem uma base confiável para análise.',
-      'Na segunda, montei o fluxo de desenvolvimento com agentes de IA usado nesses pipelines: cada agente tem um papel e instruções próprias, as tarefas vão para o modelo de custo adequado, um revisor independente confere o trabalho e a documentação chega aos agentes por um servidor de RAG que eu mesmo criei, o docserver.',
-      'Antes, na Lymtech, automatizei de ponta a ponta o cadastro de mais de 100 notas fiscais por dia. Estudo Sistemas de Informação na Unilasalle-RJ, depois de três semestres de Física na UFF, e quero crescer como AI Engineer: software com LLMs e agentes que resolve problemas reais e cujo resultado dá para medir.',
+      'Sei levar um dado da origem até a análise. Desenho esteiras de ingestão e ETL sobre arquitetura medalhão (Bronze, Silver e Gold), integro fontes por API, valido a qualidade em SQL e organizo tudo em Delta Lake, com PySpark e Microsoft Fabric.',
+      'Hoje faço isso como estagiário em Engenharia de Dados na SIGeo, da Prefeitura de Niterói. Desenvolvi a ingestão do Data Lakehouse da cidade, com 8 fontes e mais de 530 mil registros, e projetei a camada Silver, que cruza mais de 50 mil lotes pela posição geográfica e aplica as regras de negócio. Também montei o fluxo de desenvolvimento com agentes de IA usado para construir esses pipelines.',
+      'Do lado de IA, gosto de medir antes de decidir: criei um servidor de RAG que dá memória aos agentes e um tradutor de mangá avaliado etapa por etapa. Antes, na Lymtech, automatizei de ponta a ponta o cadastro de mais de 100 notas fiscais por dia. Estudo Sistemas de Informação na Unilasalle-RJ, depois de três semestres de Física na UFF.',
     ],
     work: [
       { title: 'Estagiário em Engenharia de Dados', org: 'SIGeo · Prefeitura de Niterói', when: 'abr/2026 – atual',
@@ -66,13 +66,13 @@ export const content = {
           'Para traduzir, o programa tem que fazer o que uma pessoa faz sem pensar: achar os balões, ler as letras, entender a frase no contexto da cena e escrever a tradução de volta no lugar certo.',
         ],
         solution: [
-          'Separei o problema nessas etapas e medi cada uma contra um gabarito de 30 páginas que montei à mão. Assim, cada escolha tem um número por trás, e não só um palpite.',
+          'Separei o problema nessas etapas e medi cada uma contra um gabarito de 45 páginas que montei à mão. Assim, cada escolha tem um número por trás, e não só um palpite.',
           'Comparei seis tradutores. No fim, pessoas avaliaram as traduções sem saber de qual sistema vinha cada uma, e o Gemini ficou em primeiro. O resultado virou uma extensão do Chrome: você abre o capítulo e a página aparece traduzida.',
         ],
         stats: [['95%', 'dos balões encontrados'], ['92%', 'das letras lidas corretamente'], ['6', 'tradutores comparados']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Extensão do Chrome'] },
     ],
-    labels: { problem: 'O problema', solution: 'O que eu fiz', repo: 'Ver no GitHub', before: 'Antes', after: 'Depois',
+    labels: { problem: 'O problema', solution: 'O que eu fiz', repo: 'Ver no GitHub', details: 'Detalhes técnicos', back: 'Voltar ao portfólio', before: 'Antes', after: 'Depois',
       mangaNote: 'Recorte de uma página de teste traduzida pelo sistema.',
       flow: ['Documentos do projeto', 'docserver lê e organiza', 'Agente faz uma pergunta', 'Recebe só o trecho certo, com a fonte'] },
     edu: [
@@ -90,9 +90,9 @@ export const content = {
     role: 'Generative AI & data · Niterói, Brazil',
     intro: 'I build software with LLMs, AI agents and data pipelines. Currently at the City of Niterói.',
     about: [
-      "I'm a Data Engineering intern at SIGeo, the City of Niterói's geo-information office, working on two fronts. First, I build the Data Lakehouse that brings the city's data together: 8 sources and over 530 thousand records go through ingestion, validation and business rules until they become a reliable base for analysis.",
-      'Second, I set up the AI-agent development workflow used for those pipelines: each agent has its own role and instructions, tasks go to the model whose cost fits, an independent reviewer checks the work, and documentation reaches the agents through a RAG server I built myself, docserver.',
-      "Before that, at Lymtech, I automated the intake of more than 100 invoices a day end to end. I study Information Systems at Unilasalle-RJ, after three semesters of Physics at UFF, and I want to grow as an AI Engineer: software with LLMs and agents that solves real problems, with results you can measure.",
+      'I take data from its source all the way to analysis. I design ingestion and ETL pipelines on the medallion architecture (Bronze, Silver and Gold), integrate sources through APIs, validate quality in SQL and organize everything in Delta Lake with PySpark and Microsoft Fabric.',
+      "I do this today as a Data Engineering intern at SIGeo, the City of Niterói's geo-information office. I built the ingestion of the city's Data Lakehouse, with 8 sources and over 530 thousand records, and designed the Silver layer, which joins 50k+ land parcels by location and applies the business rules. I also set up the AI-agent development workflow used to build those pipelines.",
+      'On the AI side, I like to measure before deciding: I built a RAG server that gives agents a memory and a manga translator evaluated stage by stage. Before that, at Lymtech, I automated the intake of more than 100 invoices a day end to end. I study Information Systems at Unilasalle-RJ, after three semesters of Physics at UFF.',
     ],
     work: [
       { title: 'Data Engineering Intern', org: 'SIGeo · City of Niterói', when: 'Apr 2026 – present',
@@ -144,13 +144,13 @@ export const content = {
           'To translate it, a program has to do what a person does without thinking: find the balloons, read the letters, understand the line in the context of the scene and write the translation back in the right place.',
         ],
         solution: [
-          'I split the problem into those steps and measured each one against a 30-page ground truth I annotated by hand, so every choice has a number behind it, not a hunch.',
+          'I split the problem into those steps and measured each one against a 45-page ground truth I annotated by hand, so every choice has a number behind it, not a hunch.',
           'I compared six translators. In the end, people rated translations without knowing which system produced each one, and Gemini came first. The result became a Chrome extension: open a chapter and the page shows up translated.',
         ],
         stats: [['95%', 'of balloons found'], ['92%', 'of characters read correctly'], ['6', 'translators compared']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Chrome extension'] },
     ],
-    labels: { problem: 'The problem', solution: 'What I did', repo: 'View on GitHub', before: 'Before', after: 'After',
+    labels: { problem: 'The problem', solution: 'What I did', repo: 'View on GitHub', details: 'Technical deep dive', back: 'Back to portfolio', before: 'Before', after: 'After',
       mangaNote: 'Crop of a test page translated by the system.',
       flow: ['Project documents', 'docserver reads and organizes', 'An agent asks a question', 'Gets only the right passage, with its source'] },
     edu: [

@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import { content } from '../content.js';
+const { lang, title = 'Lucas Leite Pereira', description, home = '', alt } = Astro.props;
+const t = content[lang];
+const base = lang === 'en' ? '/en/' : '/';
+const anchor = (id) => `${home ? base : ''}#${id}`;
+---
+<!doctype html>
+<html lang={t.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description ?? t.intro} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <a href={home ? base : '#top'} class="logo">Lucas Leite<span class="dot">.</span></a>
+    <nav>
+      <a href={anchor('sobre')}>{t.nav.about}</a>
+      <a href={anchor('experiencia')}>{t.nav.work}</a>
+      <a href={anchor('eventos')}>{t.nav.more}</a>
+      <a href={anchor('projetos')}>{t.nav.projects}</a>
+      <a href={anchor('contato')}>{t.nav.contact}</a>
+      <a href={alt ?? t.other.href} class="lang">{t.other.label}</a>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer>© 2026 Lucas Leite Pereira</footer>
+
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 70}ms`;
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
