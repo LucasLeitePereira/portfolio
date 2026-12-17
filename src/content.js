@@ -80,8 +80,8 @@ export const content = {
         stats: [['95%', 'dos balões encontrados'], ['92%', 'das letras lidas corretamente'], ['6', 'tradutores comparados']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Extensão do Chrome'] },
     ],
-    labels: { enlarge: 'Ampliar foto', close: 'Fechar', problem: 'O problema', solution: 'O que eu fiz', repo: 'Ver no GitHub', details: 'Detalhes técnicos', back: 'Voltar ao portfólio', before: 'Antes', after: 'Depois',
-      mangaNote: 'Recorte de uma página de teste traduzida pelo sistema.',
+    labels: { enlarge: 'Ampliar foto', close: 'Fechar', examples: 'Exemplos', beforeAlt: 'Trecho original em inglês', afterAlt: 'O mesmo trecho traduzido pelo sistema', problem: 'O problema', solution: 'O que eu fiz', repo: 'Ver no GitHub', details: 'Detalhes técnicos', back: 'Voltar ao portfólio', before: 'Antes', after: 'Depois',
+      mangaNote: 'Trechos de páginas traduzidas pelo MVP. Clique numa imagem para ampliar.',
       flow: ['Documentos do projeto', 'docserver lê e organiza', 'Agente faz uma pergunta', 'Recebe só o trecho certo, com a fonte'] },
     edu: [
       ['Bacharelado em Sistemas de Informação', 'Unilasalle-RJ', '2024 – jun/2028 (5º semestre)'],
@@ -166,8 +166,8 @@ export const content = {
         stats: [['95%', 'of balloons found'], ['92%', 'of characters read correctly'], ['6', 'translators compared']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Chrome extension'] },
     ],
-    labels: { enlarge: 'Enlarge photo', close: 'Close', problem: 'The problem', solution: 'What I did', repo: 'View on GitHub', details: 'Technical deep dive', back: 'Back to portfolio', before: 'Before', after: 'After',
-      mangaNote: 'Crop of a test page translated by the system.',
+    labels: { enlarge: 'Enlarge photo', close: 'Close', examples: 'Examples', beforeAlt: 'Original excerpt in English', afterAlt: 'The same excerpt translated by the system', problem: 'The problem', solution: 'What I did', repo: 'View on GitHub', details: 'Technical deep dive', back: 'Back to portfolio', before: 'Before', after: 'After',
+      mangaNote: 'Excerpts of pages translated by the MVP. Click an image to enlarge it.',
       flow: ['Project documents', 'docserver reads and organizes', 'An agent asks a question', 'Gets only the right passage, with its source'] },
     edu: [
       ['B.S. Information Systems', 'Unilasalle-RJ', '2024 – Jun 2028 (5th semester)'],

@@ -4,6 +4,11 @@ import { content, links } from '../content.js';
 const { lang } = Astro.props;
 const t = content[lang];
 const L = t.labels;
+const mangaExamples = [
+  { label: 'Batman', before: '/img/manga-antes.jpg', after: '/img/manga-depois.jpg' },
+  { label: 'Chainsaw Man · 1', before: '/img/csm1-antes.jpg', after: '/img/csm1-depois.jpg' },
+  { label: 'Chainsaw Man · 2', before: '/img/csm2-antes.jpg', after: '/img/csm2-depois.jpg' },
+];
 const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
 ---
 <Layout lang={lang}>
@@ -102,10 +107,25 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
           </header>
 
           {p.visual === 'manga' && (
-            <div class="compare reveal">
-              <figure><span class="mono">{L.before}</span><img src="/img/manga-antes.jpg" alt={`${L.before}: página em inglês`} loading="lazy" /></figure>
-              <figure><span class="mono">{L.after}</span><img src="/img/manga-depois.jpg" alt={`${L.after}: página traduzida`} loading="lazy" /></figure>
-              <figcaption>{L.mangaNote}</figcaption>
+            <div class="compare-wrap reveal">
+              <div class="tabs" role="tablist" aria-label={L.examples}>
+                {mangaExamples.map((ex, i) => (
+                  <button type="button" role="tab" class="tab" aria-selected={i === 0 ? 'true' : 'false'} data-ex={i}>{ex.label}</button>
+                ))}
+              </div>
+              {mangaExamples.map((ex, i) => (
+                <div class="compare" role="tabpanel" data-panel={i} hidden={i !== 0}>
+                  {[[L.before, ex.before, L.beforeAlt], [L.after, ex.after, L.afterAlt]].map(([tag, src, alt]) => (
+                    <figure>
+                      <span class="mono">{tag}</span>
+                      <button type="button" class="zoom" data-src={src} data-caption={`${ex.label} · ${tag}`} aria-label={`${L.enlarge}: ${ex.label}, ${tag}`}>
+                        <img src={src} alt={`${alt} (${ex.label})`} loading="lazy" />
+                      </button>
+                    </figure>
+                  ))}
+                </div>
+              ))}
+              <p class="compare-note">{L.mangaNote}</p>
             </div>
           )}
           {p.visual === 'docserver' && (
@@ -167,6 +187,10 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       cap.textContent = b.dataset.caption;
       dlg.showModal();
     }));
+    document.querySelectorAll('.compare-wrap').forEach((w) => w.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+      w.querySelectorAll('.tab').forEach((o) => o.setAttribute('aria-selected', String(o === t)));
+      w.querySelectorAll('.compare').forEach((c) => { c.hidden = c.dataset.panel !== t.dataset.ex; });
+    })));
     dlg.addEventListener('click', (e) => { if (e.target !== img) dlg.close(); });
   </script>
 </Layout>
