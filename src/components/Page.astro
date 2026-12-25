@@ -142,10 +142,17 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
               <p class="compare-note">{L.mangaNote}</p>
             </div>
           )}
-          {p.visual === 'flow' && (
-            <ol class="flow reveal">
-              {p.flow.map((s, i) => <li style={`--i:${i}`}><span class="step">{i + 1}</span>{s}</li>)}
-            </ol>
+          {p.visual === 'shots' && (
+            <div class="shots reveal">
+              {p.shots.map((im) => (
+                <figure>
+                  <button type="button" class="zoom" data-src={im.src} data-caption={im.caption} aria-label={`${L.enlarge}: ${im.caption}`}>
+                    <img src={im.src} alt={im.alt} loading="lazy" />
+                  </button>
+                  <figcaption>{im.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           )}
           {p.visual === 'docserver' && (
             <ol class="flow reveal">

@@ -82,8 +82,11 @@ export const content = {
         ],
         stats: [['95%', 'dos balões encontrados'], ['92%', 'das letras lidas corretamente'], ['6', 'tradutores comparados']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Extensão do Chrome'] },
-      { name: 'Mapa do crime em Niterói', subtitle: 'Dados públicos para separar o medo do risco', slug: 'mapa-crime-niteroi', site: 'https://lucasleitepereira.github.io/mapa-crime-niteroi/', visual: 'flow',
-        flow: ['ISP, Fogo Cruzado, notícias e SIGeo', 'Bronze guarda cada versão baixada', 'Silver organiza e cruza com os bairros', 'Mapa público atualizado todo mês'],
+      { name: 'Mapa do crime em Niterói', subtitle: 'Dados públicos para separar o medo do risco', slug: 'mapa-crime-niteroi', site: 'https://lucasleitepereira.github.io/mapa-crime-niteroi/', visual: 'shots',
+        shots: [
+          { src: '/img/mapa-crime-mapa.jpg', alt: 'Tela do mapa: roubos de 2026 por área de delegacia em Niterói, com o ranking das delegacias ao lado', caption: 'Mapa: roubos em 2026 por área de delegacia' },
+          { src: '/img/mapa-crime-insights.jpg', alt: 'Tela de insights: gráfico da queda dos roubos e da alta dos golpes de 2015 a 2025', caption: 'Insights: os roubos caíram e os golpes subiram' },
+        ],
         problem: [
           'Ultimamente tenho circulado bastante por Niterói, e não conhecer bem os lugares atrapalha. Sem informação, um bairro desconhecido pode parecer perigoso só pela fama, e isso cria um medo que muitas vezes não tem fundamento.',
           'Eu queria verificar, com dados, se alguns lugares são mesmo perigosos. O problema é que a resposta está espalhada: o dado oficial só existe por delegacia, os tiroteios ficam em outra base e o resto aparece solto nas notícias.',
@@ -200,8 +203,11 @@ export const content = {
         ],
         stats: [['95%', 'of balloons found'], ['92%', 'of characters read correctly'], ['6', 'translators compared']],
         tags: ['Python', 'PaddleOCR', 'Gemini', 'DeepL', 'FastAPI', 'Chrome extension'] },
-      { name: 'Niterói crime map', subtitle: 'Public data to tell fear apart from risk', slug: 'mapa-crime-niteroi', site: 'https://lucasleitepereira.github.io/mapa-crime-niteroi/', visual: 'flow',
-        flow: ['ISP, Fogo Cruzado, news and SIGeo', 'Bronze keeps every downloaded version', 'Silver organizes and joins with neighborhoods', 'Public map updated every month'],
+      { name: 'Niterói crime map', subtitle: 'Public data to tell fear apart from risk', slug: 'mapa-crime-niteroi', site: 'https://lucasleitepereira.github.io/mapa-crime-niteroi/', visual: 'shots',
+        shots: [
+          { src: '/img/mapa-crime-mapa.jpg', alt: 'Map screen: 2026 robberies by police precinct area in Niterói, with the precinct ranking beside it', caption: 'Map: 2026 robberies by precinct area (site in Portuguese)' },
+          { src: '/img/mapa-crime-insights.jpg', alt: 'Insights screen: chart of robberies falling and scams rising from 2015 to 2025', caption: 'Insights: robberies fell and scams rose (site in Portuguese)' },
+        ],
         problem: [
           "Lately I've been getting around Niterói a lot, and not knowing the places well gets in the way. Without information, an unfamiliar neighborhood can seem dangerous just because of its reputation, which creates a fear that is often unfounded.",
           'I wanted to check, with data, whether some places really are dangerous. The problem is that the answer is scattered: official data only exists per police precinct, shootings live in another database and the rest shows up loosely in the news.',

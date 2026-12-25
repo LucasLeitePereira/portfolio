@@ -216,3 +216,12 @@ tbody tr:hover { background:color-mix(in srgb, var(--accent) 5%, transparent); }
 .contact a { display:block; width:fit-content; }
 @media (max-width:760px) { .skills { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { .available::before { animation:none; } .links a.cv-btn:hover { transform:none; } }
+
+/* Capturas de tela de um projeto */
+.shots { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.shots figure { margin:0; }
+.shots .zoom { height:auto; aspect-ratio:1600 / 993; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:var(--card); }
+.shots .zoom:hover img { transform:scale(1.03); }
+.shots figcaption { margin-top:.45rem; font-size:.85rem; color:var(--muted); }
+@media (max-width: 760px) { .shots { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .shots .zoom:hover img { transform:none; } }
