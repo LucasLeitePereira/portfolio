@@ -142,6 +142,11 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
               <p class="compare-note">{L.mangaNote}</p>
             </div>
           )}
+          {p.visual === 'flow' && (
+            <ol class="flow reveal">
+              {p.flow.map((s, i) => <li style={`--i:${i}`}><span class="step">{i + 1}</span>{s}</li>)}
+            </ol>
+          )}
           {p.visual === 'docserver' && (
             <ol class="flow reveal">
               {L.flow.map((s, i) => <li style={`--i:${i}`}><span class="step">{i + 1}</span>{s}</li>)}
@@ -164,7 +169,7 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
           </div>
           <div class="project-foot reveal">
             <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
-            <div class="project-links"><a class="more" href={`${detailBase}${p.repo}/`}>{L.details} →</a><a class="more muted" href={`${links.github}/${p.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a></div>
+            <div class="project-links"><a class="more" href={`${detailBase}${p.slug ?? p.repo}/`}>{L.details} →</a>{p.site && <a class="more muted" href={p.site} target="_blank" rel="noopener">{L.site} ↗</a>}{p.repo && <a class="more muted" href={`${links.github}/${p.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a>}</div>
           </div>
         </article>
       ))}

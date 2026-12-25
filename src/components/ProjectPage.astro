@@ -20,7 +20,8 @@ const code = (s) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
       <dl class="facts reveal">
         {d.facts.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}
       </dl>
-      <a class="more reveal" href={`${links.github}/${proj.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a>
+      {proj.site && <a class="more reveal" href={proj.site} target="_blank" rel="noopener">{L.site} ↗</a>}
+      {proj.repo && <a class="more reveal" href={`${links.github}/${proj.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a>}
     </header>
 
     {d.sections.map((s, si) => (

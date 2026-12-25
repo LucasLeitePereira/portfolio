@@ -248,4 +248,140 @@ export const projects = {
       stack: ['Python', 'PaddleOCR', 'Label Studio', 'Gemini API', 'DeepL API', 'Opus-MT', 'NLLB', 'COMET', 'sacrebleu', 'FastAPI', 'Chrome MV3', 'Google Colab', 'pytest'],
     },
   },
+
+  'mapa-crime-niteroi': {
+    site: 'https://lucasleitepereira.github.io/mapa-crime-niteroi/',
+    pt: {
+      title: 'Mapa do crime em Niterói',
+      tagline: 'Pipeline de dados de segurança pública que junta registros oficiais, tiroteios e notícias para mostrar onde o crime acontece em Niterói, e o que esses números não dizem.',
+      facts: [['Linguagem', 'Python 3.10+'], ['Fontes', 'ISP, Fogo Cruzado, notícias, SIGeo'], ['Armazenamento', 'Parquet, bronze e silver'], ['Atualização', 'mensal, no GitHub Actions']],
+      sections: [
+        { h: 'Motivação', blocks: [
+          { p: 'Ultimamente tenho circulado bastante por Niterói, e não conhecer bem os lugares atrapalha: sem informação, um bairro desconhecido parece perigoso só pela fama, e isso cria um medo que muitas vezes não tem fundamento. Quis verificar com dados se alguns lugares são mesmo perigosos.' },
+          { p: 'É um projeto pessoal, feito só com dados públicos. O código fica num repositório privado; o mapa é publicado à parte.' },
+        ] },
+        { h: 'Fontes', blocks: [
+          { table: { head: ['Fonte', 'O que traz', 'Desde', 'Onde'], rows: [
+            ['ISP-RJ', 'registros oficiais por tipo de crime e mês', '2003', 'área da delegacia'],
+            ['Instituto Fogo Cruzado (API)', 'tiroteios relatados por moradores, imprensa e polícia', 'jul/2016', 'ponto (coordenada)'],
+            ['Notícias (O São Gonçalo e Enfoco)', 'casos relatados pela imprensa', 'mar/2020', 'bairro, rua ou comunidade'],
+            ['SIGeo e Censo 2022 (IBGE)', 'limites de bairros e comunidades; moradores por bairro', '—', 'polígono'],
+          ] } },
+        ] },
+        { h: 'Arquitetura', blocks: [
+          { flow: [
+            ['Bronze', 'cada coleta grava o arquivo bruto com data, origem e hash em um `manifesto.jsonl`; nenhuma versão antiga é apagada'],
+            ['Silver', 'tabelas em Parquet: `isp_dp_mes`, `ocorrencias`, `ocorrencia_fontes`, `bairros`, `comunidades` e `dps`'],
+            ['Mapa', 'a página lê a silver e gera duas versões: a completa, só local, e a pública, sem casos individuais'],
+            ['Publicação', 'GitHub Actions todo dia 28: coleta, monta a silver, confere e envia só a página para o repositório público'],
+          ] },
+          { list: [
+            'Uma CLI (`nitseg`) cobre tudo: `coletar`, `silver`, `mapa`, `conferir-noticias` e `conferir-site`.',
+            'O mapa não usa biblioteca de mapas: os polígonos são simplificados com GeoPandas e embutidos na página, que funciona no celular.',
+          ] },
+        ] },
+        { h: 'Notícias lidas por IA', blocks: [
+          { p: 'Todo dia de manhã, um agente de IA (Claude) varre os jornais e grava os casos novos em `noticias/AAAA-MM-DD.jsonl`. Os arquivos se acumulam ao longo do mês e entram na silver junto com o ISP e o Fogo Cruzado. As regras da extração ficam num contrato escrito, que o agente segue e um comando confere:' },
+          { list: [
+            'Uma matéria com três furtos vira três linhas; três matérias sobre o mesmo furto apontam para o mesmo `caso`.',
+            'O que a matéria não informa fica vazio. Nada é deduzido, e o lugar da prisão nunca é usado como lugar do crime.',
+            'Cada caso guarda um trecho curto que comprova o local, mas nunca nomes de vítimas ou suspeitos, nem o texto integral.',
+            '`nitseg conferir-noticias` valida o formato, os códigos de crime e os campos antes de os casos entrarem na silver.',
+          ] },
+          { p: 'As 4.515 matérias antigas, de 2020 em diante, foram lidas por regras (expressões sobre o título e a abertura), só em jornais que permitem robôs no `robots.txt`. Numa conferência manual de 60 delas, o bairro estava certo em 94% das que tinham bairro. Esses casos ficam marcados com `extracao = automatica`, para quem usa os dados saber que erram mais.' },
+        ] },
+        { h: 'Decisões técnicas e o porquê', blocks: [
+          { decisions: [
+            ['Taxa por 10 mil moradores, com corte de 1.500 moradores', 'O total favorece os bairros grandes: mais gente, mais casos. A taxa corrige isso, mas explode em bairros quase sem moradores, então quem tem menos de 1.500 fica sem taxa.'],
+            ['Nunca somar as fontes', 'O mesmo roubo pode estar no ISP e nas notícias. Casos parecidos de fontes diferentes (mesmo crime e bairro, até um dia de diferença) recebem só um aviso, `possivel_repeticao_de`; juntá-los sozinho apagaria casos reais.'],
+            ['Uma coluna de precisão em cada caso', '`alta` tem coordenada, `media` tem rua ou comunidade, `baixa` só tem bairro. Só os tiroteios têm ponto, então só eles viram mancha de calor; o resto é colorido por área.'],
+            ['Hora do Fogo Cruzado: o "Z" não vale', 'A API manda horário de Brasília com um "Z" de UTC no fim. A meia-noite, que na fonte quer dizer "hora desconhecida", apareceu em 139 registros como 00:00Z e só em 35 como 03:00Z. Tratar o "Z" como UTC deixava todas as horas 3 h atrasadas. Agora ele é ignorado, e 00:00 fica sem hora.'],
+            ['Versão pública com privacidade por padrão', 'Sem ruas nem dias, violência sexual agrupada em "Outros", comunidades com menos de 5 casos desligadas e tiroteios levados para o centro de um quadrado de 200 m. Links de notícia só aparecem se todas as palavras do endereço forem lugares conhecidos ou estiverem numa lista aprovada, para não expor nomes ou apelidos.'],
+            ['Conferir antes de publicar', 'Fontes corrigem registros, mas uma queda de mais de 5% em algum total indica coleta incompleta, e a publicação para. O site do ISP às vezes não responde, então cada fonte tem 4 tentativas; se uma falha, o site fica como estava.'],
+            ['Código privado, site público com um commit só', 'A rotina envia só a página para um repositório público e refaz sempre o mesmo commit, para que uma versão antiga do mapa não fique no histórico.'],
+          ] },
+        ] },
+        { h: 'O que os dados não dizem', blocks: [
+          { list: [
+            'A causa das mudanças: os números mostram a queda dos roubos e a alta dos golpes, mas não provam o porquê.',
+            'O crime que ninguém registrou: o ISP conta boletins de ocorrência; se registrar fica mais fácil, o número sobe sem haver mais crime.',
+            'Qual bairro é mais perigoso: o dado oficial só existe por delegacia, e a imprensa cobre mais alguns lugares do que outros.',
+          ] },
+        ] },
+        { h: 'Próximos passos', blocks: [
+          { list: [
+            'Revisar à mão os casos da varredura diária, com a meta de 90% dos bairros corretos.',
+            'Transformar nome de rua em ponto, com uma base de logradouros como a do IBGE, e um grau de precisão próprio para isso.',
+          ] },
+        ] },
+      ],
+      stack: ['Python', 'pandas', 'GeoPandas', 'PyArrow / Parquet', 'requests', 'lxml', 'LLM (Claude)', 'GitHub Actions', 'GitHub Pages', 'pytest'],
+    },
+    en: {
+      title: 'Niterói crime map',
+      tagline: 'A public safety data pipeline that combines official records, shootings and news to show where crime happens in Niterói, and what those numbers do not say.',
+      facts: [['Language', 'Python 3.10+'], ['Sources', 'ISP, Fogo Cruzado, news, SIGeo'], ['Storage', 'Parquet, bronze and silver'], ['Updates', 'monthly, on GitHub Actions']],
+      sections: [
+        { h: 'Motivation', blocks: [
+          { p: "Lately I've been getting around Niterói a lot, and not knowing the places well gets in the way: without information, an unfamiliar neighborhood seems dangerous just because of its reputation, which creates a fear that is often unfounded. I wanted to check with data whether some places really are dangerous." },
+          { p: 'It is a personal project built only on public data. The code lives in a private repository; the map is published separately.' },
+        ] },
+        { h: 'Sources', blocks: [
+          { table: { head: ['Source', 'What it provides', 'Since', 'Location'], rows: [
+            ['ISP-RJ (state public security institute)', 'official records by crime type and month', '2003', 'police precinct area'],
+            ['Fogo Cruzado Institute (API)', 'shootings reported by residents, press and police', 'Jul 2016', 'point (coordinates)'],
+            ['News (O São Gonçalo and Enfoco)', 'cases reported by the press', 'Mar 2020', 'neighborhood, street or favela'],
+            ['SIGeo and 2022 Census (IBGE)', 'neighborhood and favela boundaries; residents per neighborhood', '—', 'polygon'],
+          ] } },
+        ] },
+        { h: 'Architecture', blocks: [
+          { flow: [
+            ['Bronze', 'every collection stores the raw file with date, origin and hash in a `manifesto.jsonl`; no old version is ever deleted'],
+            ['Silver', 'Parquet tables: `isp_dp_mes`, `ocorrencias`, `ocorrencia_fontes`, `bairros`, `comunidades` and `dps`'],
+            ['Map', 'the page reads the silver layer and builds two versions: the full one, local only, and the public one, with no individual cases'],
+            ['Publishing', 'GitHub Actions on the 28th of every month: collect, build silver, check, and push only the page to the public repository'],
+          ] },
+          { list: [
+            'A CLI (`nitseg`) covers everything: `coletar` (collect), `silver`, `mapa` (map), `conferir-noticias` and `conferir-site` (checks).',
+            'The map uses no mapping library: polygons are simplified with GeoPandas and embedded in the page, which works on phones.',
+          ] },
+        ] },
+        { h: 'News read by AI', blocks: [
+          { p: 'Every morning, an AI agent (Claude) scans the newspapers and writes the new cases to `noticias/AAAA-MM-DD.jsonl`. The files accumulate over the month and enter the silver layer together with ISP and Fogo Cruzado. The extraction rules live in a written contract that the agent follows and a command checks:' },
+          { list: [
+            'An article with three thefts becomes three rows; three articles about the same theft point to the same `caso` (case).',
+            'Whatever the article does not say stays empty. Nothing is inferred, and the place of arrest is never used as the place of the crime.',
+            'Each case keeps a short excerpt that proves the location, but never names of victims or suspects, nor the full text.',
+            '`nitseg conferir-noticias` validates the format, crime codes and fields before the cases enter the silver layer.',
+          ] },
+          { p: 'The 4,515 older articles, from 2020 on, were read by rules (patterns over the headline and lead), only from newspapers whose `robots.txt` allows crawlers. In a manual check of 60 of them, the neighborhood was right in 94% of those that named one. These cases are flagged `extracao = automatica`, so whoever uses the data knows they are less reliable.' },
+        ] },
+        { h: 'Technical decisions and why', blocks: [
+          { decisions: [
+            ['Rate per 10,000 residents, with a 1,500-resident floor', 'Totals favor large neighborhoods: more people, more cases. The rate fixes that but explodes in neighborhoods with almost no residents, so those under 1,500 get no rate.'],
+            ['Never add sources together', 'The same robbery can be in ISP data and in the news. Similar cases from different sources (same crime and neighborhood, within a day) only get a warning, `possivel_repeticao_de`; merging them automatically would erase real cases.'],
+            ['A precision column on every case', '`alta` has coordinates, `media` has a street or favela, `baixa` only a neighborhood. Only shootings have a point, so only they become a heatmap; everything else is colored by area.'],
+            ['Fogo Cruzado timestamps: the "Z" is wrong', 'The API sends Brasília time with a UTC "Z" at the end. Midnight, which means "unknown time" at the source, showed up in 139 records as 00:00Z and only 35 as 03:00Z. Treating the "Z" as UTC shifted every time by 3 hours. It is now ignored, and 00:00 gets no time.'],
+            ['Privacy by default in the public version', 'No streets or days, sexual violence grouped under "Other", favelas with fewer than 5 cases turned off and shootings moved to the center of a 200 m square. News links only appear if every word in the URL is a known place or on an approved list, so no names or nicknames are exposed.'],
+            ['Check before publishing', 'Sources correct records, but a drop of more than 5% in any total signals an incomplete collection, and publishing stops. The ISP site sometimes does not respond, so each source gets 4 attempts; if one fails, the site stays as it was.'],
+            ['Private code, public site with a single commit', 'The routine pushes only the page to a public repository and always rewrites the same commit, so an old version of the map never stays in the history.'],
+          ] },
+        ] },
+        { h: 'What the data does not say', blocks: [
+          { list: [
+            'The cause of changes: the numbers show robberies falling and scams rising, but do not prove why.',
+            'Unreported crime: ISP counts police reports; if reporting gets easier, the number rises without more crime.',
+            'Which neighborhood is most dangerous: official data only exists per precinct, and the press covers some places more than others.',
+          ] },
+        ] },
+        { h: 'Next steps', blocks: [
+          { list: [
+            'Manually review the cases from the daily scan, aiming for 90% correct neighborhoods.',
+            'Turn street names into points using a street database such as IBGE\'s, with its own precision level.',
+          ] },
+        ] },
+      ],
+      stack: ['Python', 'pandas', 'GeoPandas', 'PyArrow / Parquet', 'requests', 'lxml', 'LLM (Claude)', 'GitHub Actions', 'GitHub Pages', 'pytest'],
+    },
+  },
 };
