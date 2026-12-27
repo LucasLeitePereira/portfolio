@@ -8,7 +8,7 @@ const d = proj[lang];
 const L = content[lang].labels;
 const home = lang === 'en' ? '/en/' : '/';
 const alt = lang === 'en' ? `/projetos/${slug}/` : `/en/projects/${slug}/`;
-const code = (s) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+const code = (s) => s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 ---
 <Layout lang={lang} title={`${d.title} · Lucas Leite Pereira`} description={d.tagline} home={home} alt={alt}>
   <main class="detail">

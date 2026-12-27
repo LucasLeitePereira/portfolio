@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import ProjectCard from './ProjectCard.astro';
 import { content, links } from '../content.js';
 const { lang } = Astro.props;
 const t = content[lang];
@@ -114,71 +115,7 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
     <section id="projetos">
       <h2 class="reveal">{t.nav.projects}</h2>
       {t.projects.map((p) => (
-        <article class="project">
-          <header class="reveal">
-            <h3>{p.name}{p.status && <span class="status">{p.status}</span>}</h3>
-            <p class="subtitle">{p.subtitle}</p>
-          </header>
-
-          {p.visual === 'manga' && (
-            <div class="compare-wrap reveal">
-              <div class="tabs" role="tablist" aria-label={L.examples}>
-                {mangaExamples.map((ex, i) => (
-                  <button type="button" role="tab" class="tab" aria-selected={i === 0 ? 'true' : 'false'} data-ex={i}>{ex.label}</button>
-                ))}
-              </div>
-              {mangaExamples.map((ex, i) => (
-                <div class="compare" role="tabpanel" data-panel={i} hidden={i !== 0}>
-                  {[[L.before, ex.before, L.beforeAlt], [L.after, ex.after, L.afterAlt]].map(([tag, src, alt]) => (
-                    <figure>
-                      <span class="mono">{tag}</span>
-                      <button type="button" class="zoom" data-src={src} data-caption={`${ex.label} · ${tag}`} aria-label={`${L.enlarge}: ${ex.label}, ${tag}`}>
-                        <img src={src} alt={`${alt} (${ex.label})`} loading="lazy" />
-                      </button>
-                    </figure>
-                  ))}
-                </div>
-              ))}
-              <p class="compare-note">{L.mangaNote}</p>
-            </div>
-          )}
-          {p.visual === 'shots' && (
-            <div class="shots reveal">
-              {p.shots.map((im) => (
-                <figure>
-                  <button type="button" class="zoom" data-src={im.src} data-caption={im.caption} aria-label={`${L.enlarge}: ${im.caption}`}>
-                    <img src={im.src} alt={im.alt} loading="lazy" />
-                  </button>
-                  <figcaption>{im.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-          {p.visual === 'docserver' && (
-            <ol class="flow reveal">
-              {L.flow.map((s, i) => <li style={`--i:${i}`}><span class="step">{i + 1}</span>{s}</li>)}
-            </ol>
-          )}
-
-          <div class="cols">
-            <div class="reveal">
-              <p class="mono label">{L.problem}</p>
-              {p.problem.map((x) => <p>{x}</p>)}
-            </div>
-            <div class="reveal">
-              <p class="mono label">{L.solution}</p>
-              {p.solution.map((x) => <p>{x}</p>)}
-            </div>
-          </div>
-
-          <div class="stats reveal">
-            {p.stats.map(([n, l]) => <div><strong>{n}</strong><span>{l}</span></div>)}
-          </div>
-          <div class="project-foot reveal">
-            <ul class="tags">{p.tags.map((x) => <li>{x}</li>)}</ul>
-            <div class="project-links"><a class="more" href={`${detailBase}${p.slug ?? p.repo}/`}>{L.details} →</a>{p.site && <a class="more muted" href={p.site} target="_blank" rel="noopener">{L.site} ↗</a>}{p.repo && <a class="more muted" href={`${links.github}/${p.repo}`} target="_blank" rel="noopener">{L.repo} ↗</a>}</div>
-          </div>
-        </article>
+        <ProjectCard p={p} L={L} detailBase={detailBase} mangaExamples={mangaExamples} />
       ))}
       <aside class="study reveal">
         <p class="mono kind">{t.study.label}</p>
@@ -193,28 +130,7 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
 
     <section id="estudando">
       <h2 class="reveal">{t.learningTitle}</h2>
-      {t.learning.map((x) => (
-        <article class="learning">
-          <header class="reveal">
-            <p class="mono kind">{x.label}<span class="status">{x.status}</span></p>
-            <h3>{x.title}</h3>
-            <p class="subtitle">{x.question}</p>
-          </header>
-          <div class="learning-body">
-            <div class="reveal">{x.text.map((p) => <p>{p}</p>)}</div>
-            <div class="reveal">
-              <p class="mono label">{x.stepsLabel}</p>
-              <ol class="steps">
-                {x.steps.map(([st, s]) => <li class={st}><span>{s}</span><span class="mono">{x.stepState[st]}</span></li>)}
-              </ol>
-            </div>
-          </div>
-          <div class="project-foot reveal">
-            <p class="baseline"><strong>{x.baseline[0]}</strong><span>{x.baseline[1]}</span></p>
-            <ul class="tags">{x.tags.map((tg) => <li>{tg}</li>)}</ul>
-          </div>
-        </article>
-      ))}
+      {t.learning.map((p) => <ProjectCard p={p} L={L} detailBase={detailBase} />)}
     </section>
 
     <section id="formacao">

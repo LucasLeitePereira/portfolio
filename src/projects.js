@@ -384,4 +384,99 @@ export const projects = {
       stack: ['Python', 'pandas', 'GeoPandas', 'PyArrow / Parquet', 'requests', 'lxml', 'LLM (Claude)', 'GitHub Actions', 'GitHub Pages', 'pytest'],
     },
   },
+
+  'recomendador-filmes': {
+    pt: {
+      title: 'Recomendador de filmes',
+      status: 'Começando',
+      tagline: 'Primeiro modelo que treino do zero: recomendar os próximos 10 filmes de cada pessoa no MovieLens 1M, do baseline de popularidade aos modelos de sequência, todos medidos com a mesma régua.',
+      facts: [['Dados', 'MovieLens 1M'], ['Tarefa', 'top-10 do próximo filme'], ['Métricas', 'recall@10 e NDCG@10'], ['Ambiente', 'Google Colab']],
+      sections: [
+        { h: 'Objetivo', blocks: [
+          { p: 'Aprender na prática o ciclo completo de treinar um modelo: preparar os dados, separar treino e teste sem vazamento, definir a métrica, treinar, medir e comparar. A recomendação de filmes é o problema-escola; o passo seguinte é treinar outro modelo, para o tradutor de mangá.' },
+          { p: 'Eu escrevo o código. O projeto avança um experimento por vez, cada um num notebook, e um modelo só é aceito se vencer o anterior.' },
+        ] },
+        { h: 'Dados e protocolo', blocks: [
+          { list: [
+            'MovieLens 1M (GroupLens): 1.000.209 notas de 6.040 pessoas para 3.706 filmes com nota.',
+            'Teste: o último filme que cada pessoa avaliou (leave-last-out); todo o resto é treino. Os empates no último segundo foram registrados.',
+            'Avaliação ordenando todos os filmes, sem amostrar negativos, e tirando das sugestões o que a pessoa já viu no treino.',
+          ] },
+        ] },
+        { h: 'Métricas', blocks: [
+          { list: [
+            '**recall@10**: em quantas pessoas o filme escondido aparece entre as 10 sugestões.',
+            '**NDCG@10**: como o recall, mas vale mais acertar no topo da lista. Com um único item escondido, o ganho é `1 / log2(posição + 1)` e o ideal (IDCG) é 1.',
+          ] },
+        ] },
+        { h: 'Resultados até agora', blocks: [
+          { table: { head: ['Exp', 'Modelo', 'recall@10', 'NDCG@10'], rows: [['01', 'Mais populares', '0,0353', '0,0174'], ['02', 'Quem viu isto também viu', '—', '—'], ['03', 'Fatoração de matrizes', '—', '—']] } },
+          { p: 'A base acertou o próximo filme de 213 das 6.040 pessoas. Como dá a mesma lista para todo mundo, recomenda só cerca de 200 filmes diferentes. Tirar das sugestões o que a pessoa já viu dobra o acerto: sem essa exclusão, o recall@10 cai para 0,0164. O resultado foi conferido com uma segunda implementação, feita por fora.' },
+        ] },
+        { h: 'Decisões e o porquê', blocks: [
+          { decisions: [
+            ['Começar pela popularidade', 'É a base que todo recomendador precisa vencer. Se um modelo complexo não supera "os mais vistos", ele não aprendeu nada útil sobre cada pessoa.'],
+            ['Uma régua só para todos os modelos', 'Mesma divisão, mesmas métricas e todos os filmes como candidatos. Só assim a comparação entre modelos é justa.'],
+            ['Ordenar todos os filmes, sem amostragem', 'Medir contra uma amostra de 100 filmes aleatórios infla os números e pode mudar a ordem entre modelos. Ordenar o catálogo inteiro é mais caro, mas é o número honesto.'],
+            ['Tirar o que a pessoa já viu', 'Recomendar um filme já assistido não ajuda ninguém. Medido: só essa regra dobra o acerto da base.'],
+            ['Uma base pronta antes de dados próprios', 'O MovieLens é público, limpo e muito usado em estudos, o que ajuda a achar erros de código cedo, antes de lidar com dados bagunçados.'],
+          ] },
+        ] },
+        { h: 'Próximos passos', blocks: [
+          { list: [
+            'Exp 02, quem viu isto também viu: contagem de pares de filmes, com desconto da popularidade.',
+            'Exp 03, fatoração de matrizes: embeddings de pessoas e filmes, primeiro com o gradiente escrito à mão em NumPy e depois em PyTorch, com a perda BPR.',
+            'Depois: modelos de sequência (Markov, GRU e SASRec, um Transformer pequeno) e intervalo de confiança por bootstrap.',
+          ] },
+        ] },
+      ],
+      stack: ['Python', 'pandas', 'Google Colab', 'MovieLens 1M'],
+    },
+    en: {
+      title: 'Movie recommender',
+      status: 'Just started',
+      tagline: "The first model I train from scratch: recommending each person's next 10 movies on MovieLens 1M, from a popularity baseline to sequence models, all measured with the same yardstick.",
+      facts: [['Data', 'MovieLens 1M'], ['Task', 'top-10 next movie'], ['Metrics', 'recall@10 and NDCG@10'], ['Environment', 'Google Colab']],
+      sections: [
+        { h: 'Goal', blocks: [
+          { p: 'To learn, hands on, the full cycle of training a model: preparing data, splitting train and test without leakage, choosing a metric, training, measuring and comparing. Movie recommendation is the practice problem; the next step is training another model, for the manga translator.' },
+          { p: 'I write the code. The project moves one experiment at a time, each in its own notebook, and a model is only accepted if it beats the previous one.' },
+        ] },
+        { h: 'Data and protocol', blocks: [
+          { list: [
+            'MovieLens 1M (GroupLens): 1,000,209 ratings from 6,040 people on 3,706 rated movies.',
+            'Test: the last movie each person rated (leave-last-out); everything else is training. Ties in the last second were recorded.',
+            "Evaluation ranks every movie, with no negative sampling, and removes from the suggestions what the person already watched in training.",
+          ] },
+        ] },
+        { h: 'Metrics', blocks: [
+          { list: [
+            '**recall@10**: for how many people the hidden movie shows up among the 10 suggestions.',
+            '**NDCG@10**: like recall, but hits near the top count more. With a single hidden item, the gain is `1 / log2(position + 1)` and the ideal (IDCG) is 1.',
+          ] },
+        ] },
+        { h: 'Results so far', blocks: [
+          { table: { head: ['Exp', 'Model', 'recall@10', 'NDCG@10'], rows: [['01', 'Most popular', '0.0353', '0.0174'], ['02', 'People who watched this also watched', '—', '—'], ['03', 'Matrix factorization', '—', '—']] } },
+          { p: 'The baseline got the next movie right for 213 of 6,040 people. Since it gives everyone the same list, it recommends only about 200 distinct movies. Removing what the person already watched doubles the hit rate: without that rule, recall@10 drops to 0.0164. The result was checked against a second, independent implementation.' },
+        ] },
+        { h: 'Decisions and why', blocks: [
+          { decisions: [
+            ['Start with popularity', 'It is the baseline every recommender must beat. If a complex model cannot outperform "the most watched", it has learned nothing useful about each person.'],
+            ['One yardstick for every model', 'Same split, same metrics and every movie as a candidate. Only then is the comparison between models fair.'],
+            ['Rank every movie, no sampling', 'Measuring against a sample of 100 random movies inflates the numbers and can change the order between models. Ranking the whole catalog costs more, but it is the honest number.'],
+            ['Remove what the person already watched', 'Recommending a movie someone has already seen helps no one. Measured: this rule alone doubles the baseline hit rate.'],
+            ['A ready-made dataset before my own data', 'MovieLens is public, clean and widely used in research, which helps catch code bugs early, before dealing with messy data.'],
+          ] },
+        ] },
+        { h: 'Next steps', blocks: [
+          { list: [
+            'Exp 02, people who watched this also watched: counting movie pairs, discounting popularity.',
+            'Exp 03, matrix factorization: embeddings for people and movies, first with the gradient written by hand in NumPy, then in PyTorch with the BPR loss.',
+            'Later: sequence models (Markov, GRU and SASRec, a small Transformer) and bootstrap confidence intervals.',
+          ] },
+        ] },
+      ],
+      stack: ['Python', 'pandas', 'Google Colab', 'MovieLens 1M'],
+    },
+  },
 };
