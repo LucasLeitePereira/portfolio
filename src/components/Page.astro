@@ -191,6 +191,32 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       </aside>
     </section>
 
+    <section id="estudando">
+      <h2 class="reveal">{t.learningTitle}</h2>
+      {t.learning.map((x) => (
+        <article class="learning">
+          <header class="reveal">
+            <p class="mono kind">{x.label}<span class="status">{x.status}</span></p>
+            <h3>{x.title}</h3>
+            <p class="subtitle">{x.question}</p>
+          </header>
+          <div class="learning-body">
+            <div class="reveal">{x.text.map((p) => <p>{p}</p>)}</div>
+            <div class="reveal">
+              <p class="mono label">{x.stepsLabel}</p>
+              <ol class="steps">
+                {x.steps.map(([st, s]) => <li class={st}><span>{s}</span><span class="mono">{x.stepState[st]}</span></li>)}
+              </ol>
+            </div>
+          </div>
+          <div class="project-foot reveal">
+            <p class="baseline"><strong>{x.baseline[0]}</strong><span>{x.baseline[1]}</span></p>
+            <ul class="tags">{x.tags.map((tg) => <li>{tg}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </section>
+
     <section id="formacao">
       <h2 class="reveal">{t.nav.edu}</h2>
       <ul class="edu">
