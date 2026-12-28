@@ -136,7 +136,7 @@ export const content = {
         trackState: { feito: 'feito', proximo: 'próximo', depois: 'depois' },
         problem: [
           'A Netflix, o Spotify e as lojas online parecem adivinhar o que você quer ver, ouvir ou comprar. Por trás disso há modelos que aprendem com o comportamento de milhões de pessoas: quem gostou de um filme costuma gostar de certos outros.',
-          'Eu já uso modelos prontos, como o Gemini no tradutor de mangá, mas nunca tinha treinado um do zero. Quis entender, na prática, como um modelo aprende.',
+          'Comecei este estudo por dois motivos. Numa entrevista de emprego, percebi que não sabia explicar bem como funcionam os sistemas de recomendação. E, como quero uma vaga voltada para IA, precisava ao menos ter treinado um modelo: eu já uso modelos prontos, como o Gemini no tradutor de mangá, mas nunca tinha treinado um do zero.',
         ],
         solution: [
           'Escolhi um problema clássico para aprender: recomendar filmes. Uso uma base pública com cerca de 1 milhão de notas dadas por 6 mil pessoas, e a pergunta é simples: sabendo o que alguém já assistiu, quais 10 filmes essa pessoa vai ver depois?',
@@ -281,7 +281,7 @@ export const content = {
         trackState: { feito: 'done', proximo: 'next', depois: 'later' },
         problem: [
           'Netflix, Spotify and online stores seem to guess what you want to watch, hear or buy. Behind that are models that learn from the behavior of millions of people: whoever liked one movie tends to like certain others.',
-          "I already use ready-made models, like Gemini in the manga translator, but I had never trained one from scratch. I wanted to understand, hands on, how a model learns.",
+          'I started this study for two reasons. In a job interview, I realized I could not properly explain how recommender systems work. And since I want a job focused on AI, I needed to have trained at least one model: I already use ready-made models, like Gemini in the manga translator, but I had never trained one from scratch.',
         ],
         solution: [
           'I picked a classic problem to learn with: recommending movies. I use a public dataset with about 1 million ratings from 6,000 people, and the question is simple: knowing what someone has already watched, which 10 movies will they watch next?',

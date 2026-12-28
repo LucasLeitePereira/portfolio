@@ -393,6 +393,7 @@ export const projects = {
       facts: [['Dados', 'MovieLens 1M'], ['Tarefa', 'top-10 do próximo filme'], ['Métricas', 'recall@10 e NDCG@10'], ['Ambiente', 'Google Colab']],
       sections: [
         { h: 'Objetivo', blocks: [
+          { p: 'Dois motivos me levaram a este estudo: numa entrevista de emprego, não soube explicar bem como funcionam os sistemas de recomendação; e, para disputar vagas em IA, eu precisava ter treinado pelo menos um modelo.' },
           { p: 'Aprender na prática o ciclo completo de treinar um modelo: preparar os dados, separar treino e teste sem vazamento, definir a métrica, treinar, medir e comparar. A recomendação de filmes é o problema-escola; o passo seguinte é treinar outro modelo, para o tradutor de mangá.' },
           { p: 'Eu escrevo o código. O projeto avança um experimento por vez, cada um num notebook, e um modelo só é aceito se vencer o anterior.' },
         ] },
@@ -439,6 +440,7 @@ export const projects = {
       facts: [['Data', 'MovieLens 1M'], ['Task', 'top-10 next movie'], ['Metrics', 'recall@10 and NDCG@10'], ['Environment', 'Google Colab']],
       sections: [
         { h: 'Goal', blocks: [
+          { p: 'Two reasons led me to this study: in a job interview, I could not properly explain how recommender systems work; and to compete for AI jobs, I needed to have trained at least one model.' },
           { p: 'To learn, hands on, the full cycle of training a model: preparing data, splitting train and test without leakage, choosing a metric, training, measuring and comparing. Movie recommendation is the practice problem; the next step is training another model, for the manga translator.' },
           { p: 'I write the code. The project moves one experiment at a time, each in its own notebook, and a model is only accepted if it beats the previous one.' },
         ] },
