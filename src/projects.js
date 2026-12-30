@@ -388,7 +388,7 @@ export const projects = {
   'recomendador-filmes': {
     pt: {
       title: 'Recomendador de filmes',
-      status: 'Começando',
+      status: 'Em andamento',
       tagline: 'Primeiro modelo que treino do zero: recomendar os próximos 10 filmes de cada pessoa no MovieLens 1M, do baseline de popularidade aos modelos de sequência, todos medidos com a mesma régua.',
       facts: [['Dados', 'MovieLens 1M'], ['Tarefa', 'top-10 do próximo filme'], ['Métricas', 'recall@10 e NDCG@10'], ['Ambiente', 'Google Colab']],
       sections: [
@@ -401,6 +401,7 @@ export const projects = {
           { list: [
             'MovieLens 1M (GroupLens): 1.000.209 notas de 6.040 pessoas para 3.706 filmes com nota.',
             'Teste: o último filme que cada pessoa avaliou (leave-last-out); todo o resto é treino. Os empates no último segundo foram registrados.',
+            'Validação: o penúltimo filme de cada pessoa, tirado do treino. As configurações são escolhidas nela, e o teste é aberto uma vez só, no fim.',
             'Avaliação ordenando todos os filmes, sem amostrar negativos, e tirando das sugestões o que a pessoa já viu no treino.',
           ] },
         ] },
@@ -411,11 +412,22 @@ export const projects = {
           ] },
         ] },
         { h: 'Resultados até agora', blocks: [
-          { table: { head: ['Exp', 'Modelo', 'recall@10', 'NDCG@10'], rows: [['01', 'Mais populares', '0,0353', '0,0174'], ['02', 'Quem viu isto também viu', '—', '—'], ['03', 'Fatoração de matrizes', '—', '—']] } },
-          { p: 'A base acertou o próximo filme de 213 das 6.040 pessoas. Como dá a mesma lista para todo mundo, recomenda só cerca de 200 filmes diferentes. Tirar das sugestões o que a pessoa já viu dobra o acerto: sem essa exclusão, o recall@10 cai para 0,0164. O resultado foi conferido com uma segunda implementação, feita por fora.' },
+          { table: { head: ['Exp', 'Modelo', 'recall@10', 'NDCG@10', 'Filmes diferentes'], rows: [['01', 'Mais populares', '0,0353', '0,0174', '198'], ['02', 'Quem viu isto também viu (÷ raiz da popularidade)', '0,0588', '0,0304', '367'], ['03', 'Fatoração de matrizes (NumPy, 128 fatores)', '0,0919', '0,0462', '1.443']] } },
+          { p: 'A fatoração pôs o filme escondido entre as 10 sugestões de 555 das 6.040 pessoas: 56% acima do modelo de pares e 2,6 vezes a base de popularidade, recomendando sete vezes mais filmes diferentes. O número do teste foi conferido com uma segunda implementação, feita por fora.' },
+          { p: 'Cuidados ao ler: 9,2% é a parte das pessoas acertadas, não a precisão das sugestões; é um estudo com dados públicos, medido fora de um produto real. No exp02, a forma de descontar a popularidade foi escolhida olhando o teste, então aquele número é um pouco otimista; a validação, criada depois, confirmou a escolha.' },
+          { p: 'No exp01, a base acertou o próximo filme de 213 das 6.040 pessoas. Como dá a mesma lista para todo mundo, recomenda só cerca de 200 filmes diferentes. Tirar das sugestões o que a pessoa já viu dobra o acerto: sem essa exclusão, o recall@10 cai para 0,0164. O resultado foi conferido com uma segunda implementação, feita por fora.' },
+        ] },
+        { h: 'O que aprendi no exp03', blocks: [
+          { list: [
+            '**Gradiente à mão:** cada pessoa e cada filme viram 128 números sorteados. A nota é o produto escalar das duas listas, e o treino ajusta os números na direção que diminui o erro, com a derivada escrita à mão em NumPy, sem biblioteca de treino.',
+            '**Overfitting na prática:** com 256 fatores, o erro no treino foi o menor de todos, mas o acerto na validação ficou abaixo do de 128 em todas as medições. O modelo usou o espaço a mais para decorar.',
+            '**Um erro que não dava mensagem:** uma linha reaproveitada do exp02 buscava as pessoas usando números de filmes. O código rodava, e o acerto saía pela metade. Achei comparando o resultado com valores conhecidos, como o erro de prever zero para todo mundo.',
+          ] },
         ] },
         { h: 'Decisões e o porquê', blocks: [
           { decisions: [
+            ['Escolher na validação, medir no teste uma vez', 'Quem escolhe a configuração olhando o teste fica com um número otimista. Número de fatores, passo e voltas foram escolhidos no penúltimo filme; o teste foi aberto só no fim.'],
+            ['Descontar a popularidade pela raiz', 'Contando pares de filmes, os sucessos aparecem para todo mundo. Dividir pela popularidade inteira zerou o acerto; dividir pela raiz equilibrou e venceu a base.'],
             ['Começar pela popularidade', 'É a base que todo recomendador precisa vencer. Se um modelo complexo não supera "os mais vistos", ele não aprendeu nada útil sobre cada pessoa.'],
             ['Uma régua só para todos os modelos', 'Mesma divisão, mesmas métricas e todos os filmes como candidatos. Só assim a comparação entre modelos é justa.'],
             ['Ordenar todos os filmes, sem amostragem', 'Medir contra uma amostra de 100 filmes aleatórios infla os números e pode mudar a ordem entre modelos. Ordenar o catálogo inteiro é mais caro, mas é o número honesto.'],
@@ -425,17 +437,17 @@ export const projects = {
         ] },
         { h: 'Próximos passos', blocks: [
           { list: [
-            'Exp 02, quem viu isto também viu: contagem de pares de filmes, com desconto da popularidade.',
-            'Exp 03, fatoração de matrizes: embeddings de pessoas e filmes, primeiro com o gradiente escrito à mão em NumPy e depois em PyTorch, com a perda BPR.',
-            'Depois: modelos de sequência (Markov, GRU e SASRec, um Transformer pequeno) e intervalo de confiança por bootstrap.',
+            'A mesma fatoração em PyTorch, com a perda BPR: em vez de prever 1 ou 0, o treino só cobra que o filme visto fique com nota maior que um não visto.',
+            'Intervalo de confiança por bootstrap da diferença entre os modelos.',
+            'Depois: modelos de sequência (Markov, GRU e SASRec, um Transformer pequeno).',
           ] },
         ] },
       ],
-      stack: ['Python', 'pandas', 'Google Colab', 'MovieLens 1M'],
+      stack: ['Python', 'pandas', 'NumPy', 'Google Colab', 'MovieLens 1M'],
     },
     en: {
       title: 'Movie recommender',
-      status: 'Just started',
+      status: 'In progress',
       tagline: "The first model I train from scratch: recommending each person's next 10 movies on MovieLens 1M, from a popularity baseline to sequence models, all measured with the same yardstick.",
       facts: [['Data', 'MovieLens 1M'], ['Task', 'top-10 next movie'], ['Metrics', 'recall@10 and NDCG@10'], ['Environment', 'Google Colab']],
       sections: [
@@ -448,6 +460,7 @@ export const projects = {
           { list: [
             'MovieLens 1M (GroupLens): 1,000,209 ratings from 6,040 people on 3,706 rated movies.',
             'Test: the last movie each person rated (leave-last-out); everything else is training. Ties in the last second were recorded.',
+            "Validation: each person's second-to-last movie, taken out of training. Settings are chosen on it, and the test is opened only once, at the end.",
             "Evaluation ranks every movie, with no negative sampling, and removes from the suggestions what the person already watched in training.",
           ] },
         ] },
@@ -458,11 +471,22 @@ export const projects = {
           ] },
         ] },
         { h: 'Results so far', blocks: [
-          { table: { head: ['Exp', 'Model', 'recall@10', 'NDCG@10'], rows: [['01', 'Most popular', '0.0353', '0.0174'], ['02', 'People who watched this also watched', '—', '—'], ['03', 'Matrix factorization', '—', '—']] } },
-          { p: 'The baseline got the next movie right for 213 of 6,040 people. Since it gives everyone the same list, it recommends only about 200 distinct movies. Removing what the person already watched doubles the hit rate: without that rule, recall@10 drops to 0.0164. The result was checked against a second, independent implementation.' },
+          { table: { head: ['Exp', 'Model', 'recall@10', 'NDCG@10', 'Distinct movies'], rows: [['01', 'Most popular', '0.0353', '0.0174', '198'], ['02', 'People who watched this also watched (÷ square root of popularity)', '0.0588', '0.0304', '367'], ['03', 'Matrix factorization (NumPy, 128 factors)', '0.0919', '0.0462', '1,443']] } },
+          { p: 'Matrix factorization put the hidden movie among the 10 suggestions for 555 of 6,040 people: 56% above the pairs model and 2.6 times the popularity baseline, while recommending seven times as many distinct movies. The test number was checked against a second, independent implementation.' },
+          { p: 'Reading notes: 9.2% is the share of people hit, not the precision of the suggestions; this is a study on public data, measured outside a real product. In exp 02 the way to discount popularity was chosen by looking at the test, so that number is slightly optimistic; the validation set, created later, confirmed the choice.' },
+          { p: 'In exp 01, the baseline got the next movie right for 213 of 6,040 people. Since it gives everyone the same list, it recommends only about 200 distinct movies. Removing what the person already watched doubles the hit rate: without that rule, recall@10 drops to 0.0164. The result was checked against a second, independent implementation.' },
+        ] },
+        { h: 'What I learned in exp 03', blocks: [
+          { list: [
+            '**Gradient by hand:** every person and every movie becomes 128 random numbers. The score is the dot product of the two lists, and training nudges the numbers in the direction that lowers the error, with the derivative written by hand in NumPy, no training library.',
+            '**Overfitting in practice:** with 256 factors, the training error was the lowest of all, but the validation hit rate stayed below the 128-factor one in every measurement. The model used the extra room to memorize.',
+            '**A bug with no error message:** a line reused from exp 02 looked people up using movie IDs. The code ran, and the hit rate came out halved. I found it by comparing the result with known values, such as the error of predicting zero for everyone.',
+          ] },
         ] },
         { h: 'Decisions and why', blocks: [
           { decisions: [
+            ['Choose on validation, measure on test once', 'Choosing settings by looking at the test gives an optimistic number. Number of factors, step size and iterations were chosen on the second-to-last movie; the test was opened only at the end.'],
+            ['Discount popularity by its square root', 'When counting movie pairs, hits show up for everyone. Dividing by the full popularity wiped out the hit rate; dividing by its square root balanced it and beat the baseline.'],
             ['Start with popularity', 'It is the baseline every recommender must beat. If a complex model cannot outperform "the most watched", it has learned nothing useful about each person.'],
             ['One yardstick for every model', 'Same split, same metrics and every movie as a candidate. Only then is the comparison between models fair.'],
             ['Rank every movie, no sampling', 'Measuring against a sample of 100 random movies inflates the numbers and can change the order between models. Ranking the whole catalog costs more, but it is the honest number.'],
@@ -472,13 +496,13 @@ export const projects = {
         ] },
         { h: 'Next steps', blocks: [
           { list: [
-            'Exp 02, people who watched this also watched: counting movie pairs, discounting popularity.',
-            'Exp 03, matrix factorization: embeddings for people and movies, first with the gradient written by hand in NumPy, then in PyTorch with the BPR loss.',
-            'Later: sequence models (Markov, GRU and SASRec, a small Transformer) and bootstrap confidence intervals.',
+            'The same factorization in PyTorch, with the BPR loss: instead of predicting 1 or 0, training only asks that a watched movie score higher than an unwatched one.',
+            'Bootstrap confidence interval for the difference between models.',
+            'Later: sequence models (Markov, GRU and SASRec, a small Transformer).',
           ] },
         ] },
       ],
-      stack: ['Python', 'pandas', 'Google Colab', 'MovieLens 1M'],
+      stack: ['Python', 'pandas', 'NumPy', 'Google Colab', 'MovieLens 1M'],
     },
   },
 };
