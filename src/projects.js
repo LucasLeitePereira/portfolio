@@ -412,16 +412,25 @@ export const projects = {
           ] },
         ] },
         { h: 'Resultados até agora', blocks: [
-          { table: { head: ['Exp', 'Modelo', 'recall@10', 'NDCG@10', 'Filmes diferentes'], rows: [['01', 'Mais populares', '0,0353', '0,0174', '198'], ['02', 'Quem viu isto também viu (÷ raiz da popularidade)', '0,0588', '0,0304', '367'], ['03', 'Fatoração de matrizes (NumPy, 128 fatores)', '0,0919', '0,0462', '1.443']] } },
+          { table: { head: ['Exp', 'Modelo', 'recall@10', 'NDCG@10', 'Filmes diferentes'], rows: [['01', 'Mais populares', '0,0353', '0,0174', '198'], ['02', 'Quem viu isto também viu (÷ raiz da popularidade)', '0,0588', '0,0304', '367'], ['03', 'Fatoração de matrizes (NumPy, 128 fatores)', '0,0919', '0,0462', '1.443'], ['03', 'Fatoração com BPR (PyTorch, 128 fatores)', '0,0803', '0,0390', '2.472']] } },
           { p: 'A fatoração pôs o filme escondido entre as 10 sugestões de 555 das 6.040 pessoas: 56% acima do modelo de pares e 2,6 vezes a base de popularidade, recomendando sete vezes mais filmes diferentes. O número do teste foi conferido com uma segunda implementação, feita por fora.' },
+          { p: 'Implementei o BPR em PyTorch esperando que ele vencesse, e ele perdeu para a fatoração mais simples: 0,080 contra 0,092 de recall@10. Em troca, sugeriu 71% mais filmes diferentes. Testei três formas de sortear os filmes negativos e a força da regularização, sempre na validação, e abri o teste uma vez. A conclusão certa é "perdeu nestes dados e com estes ajustes", não "o BPR é pior".' },
           { p: 'Cuidados ao ler: 9,2% é a parte das pessoas acertadas, não a precisão das sugestões; é um estudo com dados públicos, medido fora de um produto real. No exp02, a forma de descontar a popularidade foi escolhida olhando o teste, então aquele número é um pouco otimista; a validação, criada depois, confirmou a escolha.' },
           { p: 'No exp01, a base acertou o próximo filme de 213 das 6.040 pessoas. Como dá a mesma lista para todo mundo, recomenda só cerca de 200 filmes diferentes. Tirar das sugestões o que a pessoa já viu dobra o acerto: sem essa exclusão, o recall@10 cai para 0,0164. O resultado foi conferido com uma segunda implementação, feita por fora.' },
         ] },
         { h: 'O que aprendi no exp03', blocks: [
+          { p: 'Na fatoração em NumPy:' },
           { list: [
             '**Gradiente à mão:** cada pessoa e cada filme viram 128 números sorteados. A nota é o produto escalar das duas listas, e o treino ajusta os números na direção que diminui o erro, com a derivada escrita à mão em NumPy, sem biblioteca de treino.',
             '**Overfitting na prática:** com 256 fatores, o erro no treino foi o menor de todos, mas o acerto na validação ficou abaixo do de 128 em todas as medições. O modelo usou o espaço a mais para decorar.',
             '**Um erro que não dava mensagem:** uma linha reaproveitada do exp02 buscava as pessoas usando números de filmes. O código rodava, e o acerto saía pela metade. Achei comparando o resultado com valores conhecidos, como o erro de prever zero para todo mundo.',
+          ] },
+          { p: 'No BPR, em PyTorch:' },
+          { list: [
+            '**Treinar pela ordem:** cada exemplo é um trio (pessoa, filme visto, filme não visto), e a perda só cobra que o visto fique com nota maior. O PyTorch calcula o gradiente sozinho e o treino roda na GPU.',
+            '**Regularização:** sem freio, a perda caía sempre e o acerto na validação caía junto. Com freio demais, o modelo virava quase a lista dos mais populares.',
+            '**Como sortear os negativos importa:** sortear pela popularidade derrubou o acerto, porque o filme escondido costuma ser popular e o modelo aprendia a empurrar os famosos para baixo. Pela raiz da popularidade, ganhou por pouco.',
+            '**Ruído:** o acerto balança uns 0,003 entre medições. Passei a comparar a média de várias medições, nunca o pico.',
           ] },
         ] },
         { h: 'Decisões e o porquê', blocks: [
@@ -437,13 +446,13 @@ export const projects = {
         ] },
         { h: 'Próximos passos', blocks: [
           { list: [
-            'A mesma fatoração em PyTorch, com a perda BPR: em vez de prever 1 ou 0, o treino só cobra que o filme visto fique com nota maior que um não visto.',
-            'Intervalo de confiança por bootstrap da diferença entre os modelos.',
-            'Depois: modelos de sequência (Markov, GRU e SASRec, um Transformer pequeno).',
+            'Três testes no BPR, para saber se ele perdeu por ser pior aqui ou por um defeito no treino: medir quantos negativos sorteados a pessoa já viu, tirar os vistos do sorteio e usar vários negativos por filme visto.',
+            'Exp 04, Markov: o primeiro modelo que olha a ordem dos filmes. O último filme visto ajuda a prever o seguinte?',
+            'Intervalo de confiança por bootstrap da diferença entre os modelos. Depois: GRU e SASRec, um Transformer pequeno.',
           ] },
         ] },
       ],
-      stack: ['Python', 'pandas', 'NumPy', 'Google Colab', 'MovieLens 1M'],
+      stack: ['Python', 'pandas', 'NumPy', 'PyTorch', 'Google Colab', 'MovieLens 1M'],
     },
     en: {
       title: 'Movie recommender',
@@ -471,16 +480,25 @@ export const projects = {
           ] },
         ] },
         { h: 'Results so far', blocks: [
-          { table: { head: ['Exp', 'Model', 'recall@10', 'NDCG@10', 'Distinct movies'], rows: [['01', 'Most popular', '0.0353', '0.0174', '198'], ['02', 'People who watched this also watched (÷ square root of popularity)', '0.0588', '0.0304', '367'], ['03', 'Matrix factorization (NumPy, 128 factors)', '0.0919', '0.0462', '1,443']] } },
+          { table: { head: ['Exp', 'Model', 'recall@10', 'NDCG@10', 'Distinct movies'], rows: [['01', 'Most popular', '0.0353', '0.0174', '198'], ['02', 'People who watched this also watched (÷ square root of popularity)', '0.0588', '0.0304', '367'], ['03', 'Matrix factorization (NumPy, 128 factors)', '0.0919', '0.0462', '1,443'], ['03', 'Factorization with BPR (PyTorch, 128 factors)', '0.0803', '0.0390', '2,472']] } },
           { p: 'Matrix factorization put the hidden movie among the 10 suggestions for 555 of 6,040 people: 56% above the pairs model and 2.6 times the popularity baseline, while recommending seven times as many distinct movies. The test number was checked against a second, independent implementation.' },
+          { p: 'I implemented BPR in PyTorch expecting it to win, and it lost to the simpler factorization: 0.080 versus 0.092 recall@10. In exchange, it suggested 71% more distinct movies. I tried three ways of sampling negative movies and the strength of regularization, always on validation, and opened the test once. The right conclusion is "it lost on this data with these settings", not "BPR is worse".' },
           { p: 'Reading notes: 9.2% is the share of people hit, not the precision of the suggestions; this is a study on public data, measured outside a real product. In exp 02 the way to discount popularity was chosen by looking at the test, so that number is slightly optimistic; the validation set, created later, confirmed the choice.' },
           { p: 'In exp 01, the baseline got the next movie right for 213 of 6,040 people. Since it gives everyone the same list, it recommends only about 200 distinct movies. Removing what the person already watched doubles the hit rate: without that rule, recall@10 drops to 0.0164. The result was checked against a second, independent implementation.' },
         ] },
         { h: 'What I learned in exp 03', blocks: [
+          { p: 'In the NumPy factorization:' },
           { list: [
             '**Gradient by hand:** every person and every movie becomes 128 random numbers. The score is the dot product of the two lists, and training nudges the numbers in the direction that lowers the error, with the derivative written by hand in NumPy, no training library.',
             '**Overfitting in practice:** with 256 factors, the training error was the lowest of all, but the validation hit rate stayed below the 128-factor one in every measurement. The model used the extra room to memorize.',
             '**A bug with no error message:** a line reused from exp 02 looked people up using movie IDs. The code ran, and the hit rate came out halved. I found it by comparing the result with known values, such as the error of predicting zero for everyone.',
+          ] },
+          { p: 'In BPR, with PyTorch:' },
+          { list: [
+            '**Training on order:** each example is a triple (person, watched movie, unwatched movie), and the loss only asks that the watched one scores higher. PyTorch computes the gradient automatically and training runs on the GPU.',
+            '**Regularization:** without it, the loss kept falling and the validation hit rate fell with it. With too much, the model became almost the most-popular list.',
+            '**How negatives are sampled matters:** sampling by popularity hurt the hit rate, because the hidden movie is usually popular and the model learned to push famous movies down. Sampling by the square root of popularity won by a small margin.',
+            '**Noise:** the hit rate swings about 0.003 between measurements. I started comparing the average of several measurements, never the peak.',
           ] },
         ] },
         { h: 'Decisions and why', blocks: [
@@ -496,13 +514,13 @@ export const projects = {
         ] },
         { h: 'Next steps', blocks: [
           { list: [
-            'The same factorization in PyTorch, with the BPR loss: instead of predicting 1 or 0, training only asks that a watched movie score higher than an unwatched one.',
-            'Bootstrap confidence interval for the difference between models.',
-            'Later: sequence models (Markov, GRU and SASRec, a small Transformer).',
+            'Three tests on BPR, to find out whether it lost because it is worse here or because of a training flaw: measure how many sampled negatives the person has actually watched, remove watched movies from sampling, and use several negatives per watched movie.',
+            'Exp 04, Markov: the first model that looks at the order of movies. Does the last movie watched help predict the next one?',
+            'Bootstrap confidence interval for the difference between models. Later: GRU and SASRec, a small Transformer.',
           ] },
         ] },
       ],
-      stack: ['Python', 'pandas', 'NumPy', 'Google Colab', 'MovieLens 1M'],
+      stack: ['Python', 'pandas', 'NumPy', 'PyTorch', 'Google Colab', 'MovieLens 1M'],
     },
   },
 };
