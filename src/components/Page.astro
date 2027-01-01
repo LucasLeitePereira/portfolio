@@ -128,10 +128,12 @@ const detailBase = lang === 'en' ? '/en/projects/' : '/projetos/';
       </aside>
     </section>
 
+    {t.learning.length > 0 && (
     <section id="estudando">
       <h2 class="reveal">{t.learningTitle}</h2>
       {t.learning.map((p) => <ProjectCard p={p} L={L} detailBase={detailBase} />)}
     </section>
+    )}
 
     <section id="formacao">
       <h2 class="reveal">{t.nav.edu}</h2>

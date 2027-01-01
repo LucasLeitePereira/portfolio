@@ -386,16 +386,30 @@ export const projects = {
   },
 
   'recomendador-filmes': {
+    repo: 'estudo-recomendador-filmes',
     pt: {
       title: 'Recomendador de filmes',
-      status: 'Em andamento',
-      tagline: 'Primeiro modelo que treino do zero: recomendar os próximos 10 filmes de cada pessoa no MovieLens 1M, do baseline de popularidade aos modelos de sequência, todos medidos com a mesma régua.',
+      status: 'Concluído',
+      tagline: 'Primeiro modelo que treino do zero: recomendar os próximos 10 filmes de cada pessoa no MovieLens 1M, da base de popularidade à fatoração de matrizes e a um primeiro modelo de sequência, todos medidos com a mesma régua.',
       facts: [['Dados', 'MovieLens 1M'], ['Tarefa', 'top-10 do próximo filme'], ['Métricas', 'recall@10 e NDCG@10'], ['Ambiente', 'Google Colab']],
       sections: [
         { h: 'Objetivo', blocks: [
           { p: 'Dois motivos me levaram a este estudo: numa entrevista de emprego, não soube explicar bem como funcionam os sistemas de recomendação; e, para disputar vagas em IA, eu precisava ter treinado pelo menos um modelo.' },
           { p: 'Aprender na prática o ciclo completo de treinar um modelo: preparar os dados, separar treino e teste sem vazamento, definir a métrica, treinar, medir e comparar. A recomendação de filmes é o problema-escola; o passo seguinte é treinar outro modelo, para o tradutor de mangá.' },
-          { p: 'Eu escrevo o código. O projeto avança um experimento por vez, cada um num notebook, e um modelo só é aceito se vencer o anterior.' },
+          { p: 'Escrevo o código com orientação de IA e explico cada parte. O projeto avançou um experimento por vez, cada um num notebook, e um modelo só era aceito se vencesse o anterior.' },
+        ] },
+        { h: 'Em poucas palavras', blocks: [
+          { p: 'Para quem não é da área, as ideias principais com comparações do dia a dia:' },
+          { list: [
+            '**Recomendar:** é como o atendente de uma locadora que conhece tudo o que você já alugou e sugere 10 filmes. O acerto (recall@10) é a parte das pessoas em que o filme que ela realmente viu depois estava entre os 10.',
+            '**Validação e teste:** ajustar o modelo olhando o teste é como refazer a prova até passar. A validação é um simulado: escolho as configurações nela e abro a prova uma vez só.',
+            '**Fatoração:** cada pessoa e cada filme ganham uma ficha de gostos com 128 números. O modelo aprende essas fichas sozinho e recomenda os filmes cuja ficha mais combina com a da pessoa.',
+            '**Regularização (freio):** é como um aluno com pouco espaço na cola: ele só anota o que cai sempre, em vez de decorar a prova do ano passado. Freio demais é andar de bicicleta com o freio puxado.',
+            '**Sorteio dos negativos:** é uma rifa em que cada filme ganha um bilhete por pessoa que o viu. Os filmes famosos saem mais vezes como exemplo de "isto ela não viu".',
+            '**Variação entre medições:** o acerto sobe e desce um pouco sem o modelo mudar, como uma balança de farmácia. Por isso comparo a média de várias medições, nunca o pico.',
+            '**Markov:** a Bia pediu café na padaria; de todo mundo que pediu café, o que veio logo depois? O modelo olha só o último pedido e esquece o resto.',
+            '**Bootstrap:** perguntar a 10 clientes se preferem o pão novo e depois sortear 10 daqueles mesmos clientes, podendo repetir, mil vezes. Se o pão novo ganha quase sempre, a preferência não foi sorte de quem foi perguntado.',
+          ] },
         ] },
         { h: 'Dados e protocolo', blocks: [
           { list: [
@@ -411,12 +425,19 @@ export const projects = {
             '**NDCG@10**: como o recall, mas vale mais acertar no topo da lista. Com um único item escondido, o ganho é `1 / log2(posição + 1)` e o ideal (IDCG) é 1.',
           ] },
         ] },
-        { h: 'Resultados até agora', blocks: [
+        { h: 'Resultados no teste', blocks: [
           { table: { head: ['Exp', 'Modelo', 'recall@10', 'NDCG@10', 'Filmes diferentes'], rows: [['01', 'Mais populares', '0,0353', '0,0174', '198'], ['02', 'Quem viu isto também viu (÷ raiz da popularidade)', '0,0588', '0,0304', '367'], ['03', 'Fatoração de matrizes (NumPy, 128 fatores)', '0,0919', '0,0462', '1.443'], ['03', 'Fatoração com BPR (PyTorch, 128 fatores)', '0,0803', '0,0390', '2.472']] } },
           { p: 'A fatoração pôs o filme escondido entre as 10 sugestões de 555 das 6.040 pessoas: 56% acima do modelo de pares e 2,6 vezes a base de popularidade, recomendando sete vezes mais filmes diferentes. O número do teste foi conferido com uma segunda implementação, feita por fora.' },
           { p: 'Implementei o BPR em PyTorch esperando que ele vencesse, e ele perdeu para a fatoração mais simples: 0,080 contra 0,092 de recall@10. Em troca, sugeriu 71% mais filmes diferentes. Testei três formas de sortear os filmes negativos e a força da regularização, sempre na validação, e abri o teste uma vez. A conclusão certa é "perdeu nestes dados e com estes ajustes", não "o BPR é pior".' },
-          { p: 'Cuidados ao ler: 9,2% é a parte das pessoas acertadas, não a precisão das sugestões; é um estudo com dados públicos, medido fora de um produto real. No exp02, a forma de descontar a popularidade foi escolhida olhando o teste, então aquele número é um pouco otimista; a validação, criada depois, confirmou a escolha.' },
+          { p: 'Depois, fiz três testes no BPR, só na validação. Em 19,3% dos trios, o filme sorteado como "não visto" era um que a pessoa tinha visto: o gabarito estava errado. Tirando esses do sorteio, a média em 3 sementes foi 0,0891; com 5 negativos por filme visto, 0,0903, um ganho que não se confirmou, porque a diferença é menor que a variação entre sementes. A fatoração seguiu na frente, com 0,0965 na validação.' },
+          { p: 'A vantagem da fatoração sobre os pares podia ser sorte de quais pessoas caíram no teste. Para medir isso, fiz um bootstrap: 1.000 sorteios das 6.040 pessoas, com repetição, medindo os dois modelos nas mesmas pessoas. A diferença média foi de 0,0330, com faixa de 95% de 0,0253 a 0,0406, e os pares não ganharam em nenhum dos 1.000 sorteios.' },
+          { p: 'Cuidados ao ler: 9,2% é a parte das pessoas acertadas, não a precisão das sugestões; é um estudo com dados públicos, medido fora de um produto real. No exp02, a forma de descontar a popularidade foi escolhida olhando o teste, então aquele número é um pouco otimista; a validação, criada depois, confirmou a escolha. A fatoração foi treinada com uma semente só, então o bootstrap não mede a sorte do treino. E a base mede a próxima nota dada no site, não o próximo filme visto: muita gente avaliou vários filmes de uma vez.' },
           { p: 'No exp01, a base acertou o próximo filme de 213 das 6.040 pessoas. Como dá a mesma lista para todo mundo, recomenda só cerca de 200 filmes diferentes. Tirar das sugestões o que a pessoa já viu dobra o acerto: sem essa exclusão, o recall@10 cai para 0,0164. O resultado foi conferido com uma segunda implementação, feita por fora.' },
+        ] },
+        { h: 'Markov: o número alto demais', blocks: [
+          { p: 'O exp04 foi o primeiro modelo que olha a ordem: ele recomenda os filmes que mais vezes vieram logo depois do último filme da pessoa. Na validação (o teste não foi aberto para ele), acertou 0,2291, mais que o dobro da fatoração (0,0965). Desconfiei e separei as pessoas pelo tempo entre a última nota e a nota do filme escondido:' },
+          { table: { head: ['Tempo entre as duas notas', 'Pessoas', 'recall@10 (validação)'], rows: [['Mesmo segundo', '2.483', '0,3842'], ['Até 1 minuto', '2.213', '0,1577'], ['De 1 minuto a 1 hora', '921', '0,0630'], ['Mais de 1 hora', '423', '0,0544']] } },
+          { p: 'Quanto maior o intervalo, menor o acerto. O modelo aprendeu principalmente a sequência de avaliação no site, e não o que a pessoa quer ver depois. A lista em que o site mostrava os filmes é a explicação mais provável, mas a base não traz essa informação, então não é uma prova. O grupo de mais de 1 hora tem só 423 pessoas; nele, a fatoração ficou na frente (0,0827 contra 0,0544), mas, com tão poucas pessoas, não dá para cravar a ordem.' },
         ] },
         { h: 'O que aprendi no exp03', blocks: [
           { p: 'Na fatoração em NumPy:' },
@@ -428,7 +449,7 @@ export const projects = {
           { p: 'No BPR, em PyTorch:' },
           { list: [
             '**Treinar pela ordem:** cada exemplo é um trio (pessoa, filme visto, filme não visto), e a perda só cobra que o visto fique com nota maior. O PyTorch calcula o gradiente sozinho e o treino roda na GPU.',
-            '**Regularização:** sem freio, a perda caía sempre e o acerto na validação caía junto. Com freio demais, o modelo virava quase a lista dos mais populares.',
+            '**Regularização:** sem freio e com o sorteio igual para todos, o acerto parou de subir perto de 0,075, mas não caiu. Com o sorteio pela popularidade, a perda caiu sempre e o acerto caiu junto, de 0,0487 para perto de 0,038: aí o modelo decorou. Com freio demais, o modelo virava quase a lista dos mais populares.',
             '**Como sortear os negativos importa:** sortear pela popularidade derrubou o acerto, porque o filme escondido costuma ser popular e o modelo aprendia a empurrar os famosos para baixo. Pela raiz da popularidade, ganhou por pouco.',
             '**Ruído:** o acerto balança uns 0,003 entre medições. Passei a comparar a média de várias medições, nunca o pico.',
           ] },
@@ -444,11 +465,22 @@ export const projects = {
             ['Uma base pronta antes de dados próprios', 'O MovieLens é público, limpo e muito usado em estudos, o que ajuda a achar erros de código cedo, antes de lidar com dados bagunçados.'],
           ] },
         ] },
+        { h: 'Notebooks (abrem no Colab)', blocks: [
+          { p: 'Cada experimento é um notebook. Os que terminam em "organizado" são cópias com títulos e comentários, com a mesma lógica e as mesmas saídas do original. O código completo está no [repositório no GitHub](https://github.com/LucasLeitePereira/estudo-recomendador-filmes).' },
+          { list: [
+            '[exp00: conhecer e separar os dados](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp00_dados.ipynb)',
+            '[exp01: os mais populares](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp01_populares.ipynb)',
+            '[exp02: quem viu isto também viu](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp02_pares_organizado.ipynb)',
+            '[exp03: fatoração de matrizes em NumPy](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp03_fatoracao.ipynb)',
+            '[exp03: BPR em PyTorch, com os três testes](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp03_bpr_organizado.ipynb)',
+            '[exp04: Markov](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp04_markov_organizado.ipynb)',
+            '[exp05: bootstrap](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp05_bootstrap_organizado.ipynb)',
+          ] },
+        ] },
         { h: 'Próximos passos', blocks: [
           { list: [
-            'Três testes no BPR, para saber se ele perdeu por ser pior aqui ou por um defeito no treino: medir quantos negativos sorteados a pessoa já viu, tirar os vistos do sorteio e usar vários negativos por filme visto.',
-            'Exp 04, Markov: o primeiro modelo que olha a ordem dos filmes. O último filme visto ajuda a prever o seguinte?',
-            'Intervalo de confiança por bootstrap da diferença entre os modelos. Depois: GRU e SASRec, um Transformer pequeno.',
+            'Repetir a ideia numa base de música, em que o horário é de quando a pessoa ouviu: ali a ordem é real, e o Markov pode ser testado de forma justa.',
+            'O próximo modelo que vou treinar é para o tradutor de mangá.',
           ] },
         ] },
       ],
@@ -456,14 +488,27 @@ export const projects = {
     },
     en: {
       title: 'Movie recommender',
-      status: 'In progress',
-      tagline: "The first model I train from scratch: recommending each person's next 10 movies on MovieLens 1M, from a popularity baseline to sequence models, all measured with the same yardstick.",
+      status: 'Completed',
+      tagline: "The first model I train from scratch: recommending each person's next 10 movies on MovieLens 1M, from a popularity baseline to matrix factorization and a first sequence model, all measured with the same yardstick.",
       facts: [['Data', 'MovieLens 1M'], ['Task', 'top-10 next movie'], ['Metrics', 'recall@10 and NDCG@10'], ['Environment', 'Google Colab']],
       sections: [
         { h: 'Goal', blocks: [
           { p: 'Two reasons led me to this study: in a job interview, I could not properly explain how recommender systems work; and to compete for AI jobs, I needed to have trained at least one model.' },
           { p: 'To learn, hands on, the full cycle of training a model: preparing data, splitting train and test without leakage, choosing a metric, training, measuring and comparing. Movie recommendation is the practice problem; the next step is training another model, for the manga translator.' },
-          { p: 'I write the code. The project moves one experiment at a time, each in its own notebook, and a model is only accepted if it beats the previous one.' },
+          { p: 'I write the code with AI guidance and can explain every part. The project moved one experiment at a time, each in its own notebook, and a model was only accepted if it beat the previous one.' },
+        ] },
+        { h: 'In plain words', blocks: [
+          { p: 'For readers outside the field, the main ideas with everyday comparisons:' },
+          { list: [
+            '**Recommending:** like a video rental clerk who knows everything you have rented and suggests 10 movies. The hit rate (recall@10) is the share of people whose next movie was among those 10.',
+            '**Validation and test:** tuning the model by looking at the test is like retaking an exam until you pass. Validation is a mock exam: I choose the settings on it and open the real exam only once.',
+            '**Factorization:** each person and each movie get a taste profile of 128 numbers. The model learns these profiles on its own and recommends the movies whose profile best matches the person.',
+            '**Regularization (the brake):** like a student with little room on a cheat sheet: they only write down what always comes up, instead of memorizing last year\'s exam. Too much brake is riding a bike with the brakes on.',
+            '**Sampling negatives:** a raffle where each movie gets one ticket per person who watched it. Famous movies come up more often as examples of "this person did not watch it".',
+            '**Variation between measurements:** the hit rate goes up and down a little without the model changing, like a pharmacy scale. That is why I compare the average of several measurements, never the peak.',
+            '**Markov:** Bia ordered coffee at the bakery; of everyone who ordered coffee, what came right after? The model looks only at the last order and forgets the rest.',
+            '**Bootstrap:** asking 10 customers whether they prefer the new bread, then drawing 10 of those same customers, repeats allowed, a thousand times. If the new bread almost always wins, the preference was not luck in who was asked.',
+          ] },
         ] },
         { h: 'Data and protocol', blocks: [
           { list: [
@@ -479,12 +524,19 @@ export const projects = {
             '**NDCG@10**: like recall, but hits near the top count more. With a single hidden item, the gain is `1 / log2(position + 1)` and the ideal (IDCG) is 1.',
           ] },
         ] },
-        { h: 'Results so far', blocks: [
+        { h: 'Results on the test set', blocks: [
           { table: { head: ['Exp', 'Model', 'recall@10', 'NDCG@10', 'Distinct movies'], rows: [['01', 'Most popular', '0.0353', '0.0174', '198'], ['02', 'People who watched this also watched (÷ square root of popularity)', '0.0588', '0.0304', '367'], ['03', 'Matrix factorization (NumPy, 128 factors)', '0.0919', '0.0462', '1,443'], ['03', 'Factorization with BPR (PyTorch, 128 factors)', '0.0803', '0.0390', '2,472']] } },
           { p: 'Matrix factorization put the hidden movie among the 10 suggestions for 555 of 6,040 people: 56% above the pairs model and 2.6 times the popularity baseline, while recommending seven times as many distinct movies. The test number was checked against a second, independent implementation.' },
           { p: 'I implemented BPR in PyTorch expecting it to win, and it lost to the simpler factorization: 0.080 versus 0.092 recall@10. In exchange, it suggested 71% more distinct movies. I tried three ways of sampling negative movies and the strength of regularization, always on validation, and opened the test once. The right conclusion is "it lost on this data with these settings", not "BPR is worse".' },
-          { p: 'Reading notes: 9.2% is the share of people hit, not the precision of the suggestions; this is a study on public data, measured outside a real product. In exp 02 the way to discount popularity was chosen by looking at the test, so that number is slightly optimistic; the validation set, created later, confirmed the choice.' },
+          { p: 'Then I ran three tests on BPR, on validation only. In 19.3% of the triples, the movie sampled as "unwatched" was one the person had watched: the label was wrong. Removing those from sampling, the average over 3 seeds was 0.0891; with 5 negatives per watched movie, 0.0903, a gain that did not hold up, because the difference is smaller than the variation between seeds. Factorization stayed ahead, with 0.0965 on validation.' },
+          { p: 'The lead of factorization over the pairs model could be luck in which people ended up in the test set. To measure that, I ran a bootstrap: 1,000 resamples of the 6,040 people, with replacement, measuring both models on the same people. The mean difference was 0.0330, with a 95% range of 0.0253 to 0.0406, and the pairs model did not win in any of the 1,000 resamples.' },
+          { p: 'Reading notes: 9.2% is the share of people hit, not the precision of the suggestions; this is a study on public data, measured outside a real product. In exp 02 the way to discount popularity was chosen by looking at the test, so that number is slightly optimistic; the validation set, created later, confirmed the choice. Factorization was trained with a single seed, so the bootstrap does not measure training luck. And the dataset measures the next rating given on the site, not the next movie watched: many people rated several movies at once.' },
           { p: 'In exp 01, the baseline got the next movie right for 213 of 6,040 people. Since it gives everyone the same list, it recommends only about 200 distinct movies. Removing what the person already watched doubles the hit rate: without that rule, recall@10 drops to 0.0164. The result was checked against a second, independent implementation.' },
+        ] },
+        { h: 'Markov: the number that was too high', blocks: [
+          { p: 'Exp 04 was the first model that looks at order: it recommends the movies that most often came right after the person\'s last movie. On validation (the test set was not opened for it), it scored 0.2291, more than twice the factorization (0.0965). I got suspicious and split people by the time between their last rating and the rating of the hidden movie:' },
+          { table: { head: ['Time between the two ratings', 'People', 'recall@10 (validation)'], rows: [['Same second', '2,483', '0.3842'], ['Up to 1 minute', '2,213', '0.1577'], ['1 minute to 1 hour', '921', '0.0630'], ['More than 1 hour', '423', '0.0544']] } },
+          { p: 'The longer the gap, the lower the hit rate. The model mostly learned the sequence in which people rated movies on the site, not what they want to watch next. The list in which the site showed the movies is the most likely explanation, but the dataset does not include that information, so it is not proof. The more-than-1-hour group has only 423 people; there, factorization came out ahead (0.0827 versus 0.0544), but with so few people the ranking cannot be settled.' },
         ] },
         { h: 'What I learned in exp 03', blocks: [
           { p: 'In the NumPy factorization:' },
@@ -496,7 +548,7 @@ export const projects = {
           { p: 'In BPR, with PyTorch:' },
           { list: [
             '**Training on order:** each example is a triple (person, watched movie, unwatched movie), and the loss only asks that the watched one scores higher. PyTorch computes the gradient automatically and training runs on the GPU.',
-            '**Regularization:** without it, the loss kept falling and the validation hit rate fell with it. With too much, the model became almost the most-popular list.',
+            '**Regularization:** without it and with uniform sampling, the hit rate stopped rising near 0.075, but did not fall. With sampling by popularity, the loss kept falling and the hit rate fell with it, from 0.0487 to about 0.038: that is where the model memorized. With too much, the model became almost the most-popular list.',
             '**How negatives are sampled matters:** sampling by popularity hurt the hit rate, because the hidden movie is usually popular and the model learned to push famous movies down. Sampling by the square root of popularity won by a small margin.',
             '**Noise:** the hit rate swings about 0.003 between measurements. I started comparing the average of several measurements, never the peak.',
           ] },
@@ -512,11 +564,22 @@ export const projects = {
             ['A ready-made dataset before my own data', 'MovieLens is public, clean and widely used in research, which helps catch code bugs early, before dealing with messy data.'],
           ] },
         ] },
+        { h: 'Notebooks (open in Colab)', blocks: [
+          { p: 'Each experiment is a notebook. The ones ending in "organizado" are copies with headings and comments, with the same logic and outputs as the original. The full code is in the [GitHub repository](https://github.com/LucasLeitePereira/estudo-recomendador-filmes).' },
+          { list: [
+            '[exp00: getting to know and splitting the data](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp00_dados.ipynb)',
+            '[exp01: most popular](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp01_populares.ipynb)',
+            '[exp02: people who watched this also watched](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp02_pares_organizado.ipynb)',
+            '[exp03: matrix factorization in NumPy](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp03_fatoracao.ipynb)',
+            '[exp03: BPR in PyTorch, with the three tests](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp03_bpr_organizado.ipynb)',
+            '[exp04: Markov](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp04_markov_organizado.ipynb)',
+            '[exp05: bootstrap](https://colab.research.google.com/github/LucasLeitePereira/estudo-recomendador-filmes/blob/main/notebooks/exp05_bootstrap_organizado.ipynb)',
+          ] },
+        ] },
         { h: 'Next steps', blocks: [
           { list: [
-            'Three tests on BPR, to find out whether it lost because it is worse here or because of a training flaw: measure how many sampled negatives the person has actually watched, remove watched movies from sampling, and use several negatives per watched movie.',
-            'Exp 04, Markov: the first model that looks at the order of movies. Does the last movie watched help predict the next one?',
-            'Bootstrap confidence interval for the difference between models. Later: GRU and SASRec, a small Transformer.',
+            'Repeat the idea on a music dataset, where the timestamp is when the person listened: there the order is real, and Markov can be tested fairly.',
+            'The next model I will train is for the manga translator.',
           ] },
         ] },
       ],
