@@ -439,7 +439,17 @@ export const projects = {
           { table: { head: ['Tempo entre as duas notas', 'Pessoas', 'recall@10 (validação)'], rows: [['Mesmo segundo', '2.483', '0,3842'], ['Até 1 minuto', '2.213', '0,1577'], ['De 1 minuto a 1 hora', '921', '0,0630'], ['Mais de 1 hora', '423', '0,0544']] } },
           { p: 'Quanto maior o intervalo, menor o acerto. O modelo aprendeu principalmente a sequência de avaliação no site, e não o que a pessoa quer ver depois. A lista em que o site mostrava os filmes é a explicação mais provável, mas a base não traz essa informação, então não é uma prova. O grupo de mais de 1 hora tem só 423 pessoas; nele, a fatoração ficou na frente (0,0827 contra 0,0544), mas, com tão poucas pessoas, não dá para cravar a ordem.' },
         ] },
-        { h: 'O que aprendi no exp03', blocks: [
+        { h: 'O que eu aprendi', blocks: [
+          { p: 'Comecei este projeto porque não soube explicar sistemas de recomendação numa entrevista. Hoje eu explico assim:' },
+          { list: [
+            '**Como um recomendador funciona.** Ele dá uma nota para cada filme, tira o que a pessoa já viu e mostra os 10 primeiros. O que muda de um modelo para outro é de onde vem a nota: da popularidade, dos filmes vistos juntos, do último filme ou de uma ficha de gostos que o modelo aprende sozinho.',
+            '**O maior número nem sempre é o melhor modelo.** O Markov acertou 22,9% na validação, mais que o dobro da fatoração. Quando separei pelo tempo entre as notas, vi que ele tinha aprendido principalmente a ordem em que as pessoas avaliavam no site. Se alguém avalia O Poderoso Chefão e logo depois a parte 2, isso não quer dizer que ela viu um depois do outro.',
+            '**Um resultado bom pode ser sorte.** No BPR, usar 5 negativos parecia um ganho claro. Rodei com mais duas sementes, e a diferença sumiu no meio da variação. Já a vantagem da fatoração sobre os pares se manteve em mil sorteios.',
+            '**O modelo mais moderno não ganha sempre.** Eu esperava que o BPR em PyTorch vencesse, e ele perdeu para a fatoração mais simples, com o gradiente escrito à mão.',
+            '**Entender os dados vem antes do modelo.** O horário da base é de quando a pessoa deu a nota, e não de quando viu o filme. Saber disso me fez desconfiar do Markov antes mesmo de treinar.',
+          ] },
+        ] },
+        { h: 'Detalhes técnicos do exp03', blocks: [
           { p: 'Na fatoração em NumPy:' },
           { list: [
             '**Gradiente à mão:** cada pessoa e cada filme viram 128 números sorteados. A nota é o produto escalar das duas listas, e o treino ajusta os números na direção que diminui o erro, com a derivada escrita à mão em NumPy, sem biblioteca de treino.',
@@ -538,7 +548,17 @@ export const projects = {
           { table: { head: ['Time between the two ratings', 'People', 'recall@10 (validation)'], rows: [['Same second', '2,483', '0.3842'], ['Up to 1 minute', '2,213', '0.1577'], ['1 minute to 1 hour', '921', '0.0630'], ['More than 1 hour', '423', '0.0544']] } },
           { p: 'The longer the gap, the lower the hit rate. The model mostly learned the sequence in which people rated movies on the site, not what they want to watch next. The list in which the site showed the movies is the most likely explanation, but the dataset does not include that information, so it is not proof. The more-than-1-hour group has only 423 people; there, factorization came out ahead (0.0827 versus 0.0544), but with so few people the ranking cannot be settled.' },
         ] },
-        { h: 'What I learned in exp 03', blocks: [
+        { h: 'What I learned', blocks: [
+          { p: "I started this project because I could not explain recommender systems in a job interview. Today, this is how I explain them:" },
+          { list: [
+            "**How a recommender works.** It gives each movie a score, removes what the person has already watched and shows the top 10. What changes from one model to another is where the score comes from: popularity, movies watched together, the last movie, or a taste profile the model learns on its own.",
+            "**The biggest number is not always the best model.** Markov got 22.9% right on validation, more than twice the factorization. When I split people by the time between ratings, I saw it had mostly learned the order in which people rated movies on the site. If someone rates The Godfather and right after that Part II, it does not mean they watched one after the other.",
+            "**A good result can be luck.** In BPR, using 5 negatives looked like a clear gain. I ran it with two more seeds, and the difference disappeared into the variation. The lead of factorization over the pairs model, on the other hand, held up across a thousand resamples.",
+            "**The most modern model does not always win.** I expected BPR in PyTorch to win, and it lost to the simpler factorization, with the gradient written by hand.",
+            "**Understanding the data comes before the model.** The timestamps in the dataset are from when the person gave the rating, not from when they watched the movie. Knowing that made me suspicious of Markov even before training it.",
+          ] },
+        ] },
+        { h: 'Technical details of exp 03', blocks: [
           { p: 'In the NumPy factorization:' },
           { list: [
             '**Gradient by hand:** every person and every movie becomes 128 random numbers. The score is the dot product of the two lists, and training nudges the numbers in the direction that lowers the error, with the derivative written by hand in NumPy, no training library.',
